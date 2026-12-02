@@ -1,7 +1,9 @@
 module maze_32x32_top #(
-    parameter integer SIM_SHIFT = 0
+    // Default SIM_SHIFT=8 scales dividers for VeriInstrument's USB virtual clock (~tens of kHz).
+    // Override with -GSIM_SHIFT=0 only when clocked by a true 12 MHz onboard crystal.
+    parameter integer SIM_SHIFT = 8
 )(
-    input  wire        clk,        // PIN_28 (12MHz from VeriInstrument)
+    input  wire        clk,        // PIN_28 (clock from VeriInstrument)
     input  wire        rst_n,      // PIN_132 (Onboard BT0, Active-Low)
     input  wire        sw_row_inv, // PIN_134 (Onboard SW0: invert Matrix Row polarity)
     input  wire        btn_up,     // Virtual Push Button (Active-High)
@@ -14,19 +16,19 @@ module maze_32x32_top #(
     output wire [15:0] mat_row,    // Matrix LED 16x16 Row[15:0]
     output reg  [15:0] mat_col,    // Matrix LED 16x16 Col[15:0]
     output reg  [6:0]  seg_boss,   // Static 7-Seg Boss HP {g,f,e,d,c,b,a} Active-High
-    output wire        lcd_rs,     // 16x2 Character LCD Register Select
-    output wire        lcd_rw,     // 16x2 Character LCD Read/Write (tied 0)
-    output wire        lcd_e,      // 16x2 Character LCD Enable
-    output wire [7:0]  lcd_db      // 16x2 Character LCD 8-bit Data Bus
+    output wire        lcd_rst,    // 16x2 Text LCD (LCDM) Reset (Active-High)
+    output wire        lcd_rs,     // 16x2 Text LCD (LCDM) Register Select
+    output wire        lcd_rw,     // 16x2 Text LCD (LCDM) Read/Write (tied 0)
+    output wire        lcd_e,      // 16x2 Text LCD (LCDM) Enable (falling edge latch)
+    output wire [7:0]  lcd_db      // 16x2 Text LCD (LCDM) 8-bit Data Bus (ASCII - 0x20)
 );
 
     // =========================================================================
     // 0. Simulation / Hardware Timing Parameters
     // =========================================================================
     localparam [17:0] DB_MAX         = (240000 >> SIM_SHIFT);
-    localparam [21:0] FAST_TICK_MAX  = (3000000 >> SIM_SHIFT); // ~0.25s fast guard tick at 12MHz
-    localparam [20:0] SLASH_MAX      = (1800000 >> SIM_SHIFT); // ~0.15s sword slash flash
-    localparam integer SCAN_LSB       = 12 - SIM_SHIFT;
+    localparam [21:0] FAST_TICK_MAX  = (3000000 >> SIM_SHIFT); // Fast guard tick
+    localparam [20:0] SLASH_MAX      = (1800000 >> SIM_SHIFT); // Sword slash flash
     localparam integer BLINK_MED_BIT  = 21 - SIM_SHIFT;
     localparam integer BLINK_FAST_BIT = 20 - SIM_SHIFT;
     localparam integer BLINK_SLOW_BIT = 22 - SIM_SHIFT;
@@ -657,7 +659,7 @@ module maze_32x32_top #(
     // =========================================================================
     // 6. 16x16 Matrix LED Dynamic Scanner
     // =========================================================================
-    wire [3:0] scan_row = cnt[SCAN_LSB + 3 : SCAN_LSB];
+    wire [3:0] scan_row = cnt[3:0];
     reg  [15:0] row_one_hot;
     assign mat_row = sw_row_inv ? ~row_one_hot : row_one_hot;
 
@@ -818,160 +820,119 @@ module maze_32x32_top #(
         end
     end
 
-    lcd1602_ctrl #(
-        .SIM_SHIFT(SIM_SHIFT)
-    ) u_lcd (
-        .clk    (clk),
-        .rst_n  (rst_n),
-        .line1  (lcd_line1),
-        .line2  (lcd_line2),
-        .lcd_rs (lcd_rs),
-        .lcd_rw (lcd_rw),
-        .lcd_e  (lcd_e),
-        .lcd_db (lcd_db)
+    lcd1602_ctrl u_lcd (
+        .clk     (clk),
+        .rst_n   (rst_n),
+        .line1   (lcd_line1),
+        .line2   (lcd_line2),
+        .lcd_rst (lcd_rst),
+        .lcd_rs  (lcd_rs),
+        .lcd_rw  (lcd_rw),
+        .lcd_e   (lcd_e),
+        .lcd_db  (lcd_db)
     );
 
 endmodule
 
 // =============================================================================
-// 16x2 Character LCD Controller (HD44780 8-bit Write-Only FSM)
+// 16x2 Text LCD Controller (SMIMS VeriInstrument LCDM Protocol: lab9_2.v)
 // =============================================================================
 /* verilator lint_off DECLFILENAME */
-module lcd1602_ctrl #(
-    parameter integer SIM_SHIFT = 0
-)(
+module lcd1602_ctrl (
     input  wire         clk,
     input  wire         rst_n,
     input  wire [127:0] line1, // 16 ASCII chars: [127:120] is col 0
     input  wire [127:0] line2, // 16 ASCII chars: [127:120] is col 0
+    output reg          lcd_rst,
     output reg          lcd_rs,
     output wire         lcd_rw,
     output reg          lcd_e,
     output reg  [7:0]   lcd_db
 );
 
-    // At 12 MHz (SIM_SHIFT=0):
-    //   INIT_WAIT = 180,000 cycles (15 ms power-on settle)
-    //   LCD_STEP  = 2,048 cycles (~170 us per phase, ~512 us per byte)
-    // At SIM_SHIFT >= 10 (fast automated testbench): use minimal cycle waits.
-    localparam integer LCD_STEP_INT  = (SIM_SHIFT >= 10) ? 2 : (2048 >> SIM_SHIFT);
-    localparam integer INIT_WAIT_INT = (SIM_SHIFT >= 10) ? 8 : (180000 >> SIM_SHIFT);
-    localparam [17:0]  LCD_STEP      = LCD_STEP_INT[17:0];
-    localparam [17:0]  INIT_WAIT     = INIT_WAIT_INT[17:0];
-    localparam [17:0]  CLEAR_WAIT    = (SIM_SHIFT >= 10) ? 18'd6 : (LCD_STEP * 18'd12);
-
+    // SMIMS LCDM character map is ASCII - 0x20 (0x00 = space, 0x10 = '0', 0x21 = 'A').
+    // Screen is 2 lines x 16 chars; characters auto-wrap after index 15 onto line 2.
+    // Asserting lcd_rst = 1 clears the display and homes cursor to (0, 0).
     assign lcd_rw = 1'b0; // Write-only mode
 
-    localparam [3:0]
-        S_PWR_WAIT = 4'd0,
-        S_INIT_0   = 4'd1,
-        S_INIT_1   = 4'd2,
-        S_INIT_2   = 4'd3,
-        S_INIT_3   = 4'd4,
-        S_CMD_L1   = 4'd5,
-        S_DATA_L1  = 4'd6,
-        S_CMD_L2   = 4'd7,
-        S_DATA_L2  = 4'd8;
+    localparam [2:0]
+        S_RST_PULSE = 3'd0,
+        S_SETUP     = 3'd1,
+        S_PULSE     = 3'd2,
+        S_FALL      = 3'd3,
+        S_IDLE      = 3'd4;
 
-    localparam [1:0]
-        PH_SETUP = 2'd0,
-        PH_PULSE = 2'd1,
-        PH_HOLD  = 2'd2;
+    reg [2:0]   state;
+    reg [4:0]   char_idx;
+    reg [1:0]   wait_cnt;
+    reg [127:0] latched_l1;
+    reg [127:0] latched_l2;
 
-    reg [3:0]  state;
-    reg [1:0]  phase;
-    reg [3:0]  char_idx;
-    reg [17:0] wait_cnt;
-
-    reg        next_rs;
-    reg [7:0]  next_db;
-    reg [17:0] hold_cycles;
-
-    always @(*) begin
-        next_rs     = 1'b0;
-        next_db     = 8'h38;
-        hold_cycles = LCD_STEP;
-        case (state)
-            S_INIT_0:  begin next_rs = 1'b0; next_db = 8'h38; end // 8-bit, 2-line, 5x8
-            S_INIT_1:  begin next_rs = 1'b0; next_db = 8'h0C; end // Display ON, cursor OFF
-            S_INIT_2:  begin next_rs = 1'b0; next_db = 8'h06; end // Entry mode: increment
-            S_INIT_3:  begin next_rs = 1'b0; next_db = 8'h01; hold_cycles = CLEAR_WAIT; end
-            S_CMD_L1:  begin next_rs = 1'b0; next_db = 8'h80; end // Line 1 DDRAM addr 0x00
-            S_DATA_L1: begin next_rs = 1'b1; next_db = line1[127 - (char_idx * 8) -: 8]; end
-            S_CMD_L2:  begin next_rs = 1'b0; next_db = 8'hC0; end // Line 2 DDRAM addr 0x40
-            S_DATA_L2: begin next_rs = 1'b1; next_db = line2[127 - (char_idx * 8) -: 8]; end
-            default:   begin next_rs = 1'b0; next_db = 8'h38; end
-        endcase
-    end
+    wire [3:0] col_idx   = char_idx[3:0];
+    wire [7:0] raw_ascii = char_idx[4]
+                           ? latched_l2[127 - (col_idx * 8) -: 8]
+                           : latched_l1[127 - (col_idx * 8) -: 8];
+    wire [7:0] lcdm_code = (raw_ascii >= 8'h20 && raw_ascii <= 8'h7E)
+                           ? (raw_ascii - 8'h20)
+                           : 8'h00;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            state    <= S_PWR_WAIT;
-            phase    <= PH_SETUP;
-            char_idx <= 4'd0;
-            wait_cnt <= INIT_WAIT;
-            lcd_rs   <= 1'b0;
-            lcd_e    <= 1'b0;
-            lcd_db   <= 8'h00;
-        end else if (wait_cnt > 18'd0) begin
-            wait_cnt <= wait_cnt - 18'd1;
+            state      <= S_RST_PULSE;
+            char_idx   <= 5'd0;
+            wait_cnt   <= 2'd0;
+            lcd_rst    <= 1'b1;
+            lcd_rs     <= 1'b0;
+            lcd_e      <= 1'b0;
+            lcd_db     <= 8'h00;
+            latched_l1 <= 128'd0;
+            latched_l2 <= 128'd0;
         end else begin
             case (state)
-                S_PWR_WAIT: begin
-                    state    <= S_INIT_0;
-                    phase    <= PH_SETUP;
-                    wait_cnt <= 18'd0;
+                S_RST_PULSE: begin
+                    lcd_rst    <= 1'b1;
+                    lcd_rs     <= 1'b0;
+                    lcd_e      <= 1'b0;
+                    latched_l1 <= line1;
+                    latched_l2 <= line2;
+                    char_idx   <= 5'd0;
+                    state      <= S_SETUP;
                 end
 
-                default: begin
-                    case (phase)
-                        PH_SETUP: begin
-                            lcd_rs   <= next_rs;
-                            lcd_db   <= next_db;
-                            lcd_e    <= 1'b0;
-                            phase    <= PH_PULSE;
-                            wait_cnt <= LCD_STEP - 18'd1;
-                        end
-                        PH_PULSE: begin
-                            lcd_e    <= 1'b1;
-                            phase    <= PH_HOLD;
-                            wait_cnt <= LCD_STEP - 18'd1;
-                        end
-                        PH_HOLD: begin
-                            lcd_e    <= 1'b0;
-                            phase    <= PH_SETUP;
-                            wait_cnt <= hold_cycles - 18'd1;
-                            case (state)
-                                S_INIT_0: state <= S_INIT_1;
-                                S_INIT_1: state <= S_INIT_2;
-                                S_INIT_2: state <= S_INIT_3;
-                                S_INIT_3: state <= S_CMD_L1;
-                                S_CMD_L1: begin
-                                    char_idx <= 4'd0;
-                                    state    <= S_DATA_L1;
-                                end
-                                S_DATA_L1: begin
-                                    if (char_idx == 4'd15)
-                                        state <= S_CMD_L2;
-                                    else
-                                        char_idx <= char_idx + 4'd1;
-                                end
-                                S_CMD_L2: begin
-                                    char_idx <= 4'd0;
-                                    state    <= S_DATA_L2;
-                                end
-                                S_DATA_L2: begin
-                                    if (char_idx == 4'd15)
-                                        state <= S_CMD_L1;
-                                    else
-                                        char_idx <= char_idx + 4'd1;
-                                end
-                                default: state <= S_CMD_L1;
-                            endcase
-                        end
-                        default: phase <= PH_SETUP;
-                    endcase
+                S_SETUP: begin
+                    lcd_rst  <= 1'b0;
+                    lcd_rs   <= 1'b1;
+                    lcd_e    <= 1'b1;
+                    lcd_db   <= lcdm_code;
+                    wait_cnt <= 2'd1;
+                    state    <= S_PULSE;
                 end
+
+                S_PULSE: begin
+                    if (wait_cnt > 2'd0)
+                        wait_cnt <= wait_cnt - 2'd1;
+                    else
+                        state <= S_FALL;
+                end
+
+                S_FALL: begin
+                    lcd_e <= 1'b0;
+                    if (char_idx == 5'd31) begin
+                        state <= S_IDLE;
+                    end else begin
+                        char_idx <= char_idx + 5'd1;
+                        state    <= S_SETUP;
+                    end
+                end
+
+                S_IDLE: begin
+                    lcd_rst <= 1'b0;
+                    lcd_e   <= 1'b0;
+                    if ((line1 != latched_l1) || (line2 != latched_l2))
+                        state <= S_RST_PULSE;
+                end
+
+                default: state <= S_RST_PULSE;
             endcase
         end
     end

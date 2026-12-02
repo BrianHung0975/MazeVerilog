@@ -48,7 +48,7 @@ set_location_assignment PIN_11 -to mat_col[2]
 set_location_assignment PIN_8 -to mat_col[1]
 set_location_assignment PIN_7 -to mat_col[0]
 
-# --- 16x2 Character LCD 8-bit Interface (output35 ~ output45) ---
+# --- 16x2 Character LCD 8-bit Interface (output35 ~ output45 + output53) ---
 set_location_assignment PIN_61 -to lcd_rs
 set_location_assignment PIN_62 -to lcd_rw
 set_location_assignment PIN_63 -to lcd_e
@@ -60,6 +60,8 @@ set_location_assignment PIN_68 -to lcd_db[3]
 set_location_assignment PIN_73 -to lcd_db[2]
 set_location_assignment PIN_2 -to lcd_db[1]
 set_location_assignment PIN_238 -to lcd_db[0]
+# NOTE: Provisional pin for output53 (lcd_rst); unused outputs are output32~34 and output53. Verify in Quartus Pin Planner / VLA-USB manual.
+set_location_assignment PIN_76 -to lcd_rst
 
 # --- Static 7-Segment Display for Boss HP (output46 ~ output52) ---
 set_location_assignment PIN_237 -to seg_boss[6]

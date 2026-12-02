@@ -36,39 +36,27 @@ public:
     std::string line2 = std::string(16, ' ');
     bool initialized = false;
 
-    void sample(uint8_t rs, uint8_t rw, uint8_t e, uint8_t db) {
-        if (prev_e_ == 1 && e == 0 && rw == 0) {
-            if (rs == 0) {
-                if (db == 0x01) {
-                    line1.assign(16, ' ');
-                    line2.assign(16, ' ');
-                    row_ = 0;
-                    col_ = 0;
-                } else if (db >= 0x80 && db <= 0x8F) {
-                    row_ = 0;
-                    col_ = db - 0x80;
-                } else if (db >= 0xC0 && db <= 0xCF) {
-                    row_ = 1;
-                    col_ = db - 0xC0;
-                } else if (db == 0x0C) {
-                    initialized = true;
-                }
-            } else {
-                char ch = (db >= 0x20 && db <= 0x7E) ? static_cast<char>(db) : ' ';
-                if (col_ >= 0 && col_ < 16) {
-                    if (row_ == 0) line1[col_] = ch;
-                    else line2[col_] = ch;
-                }
-                if (col_ < 16) col_++;
+    void sample(uint8_t rst, uint8_t rs, uint8_t rw, uint8_t e, uint8_t db) {
+        if (rst) {
+            line1.assign(16, ' ');
+            line2.assign(16, ' ');
+            cursor_ = 0;
+            initialized = true;
+        } else if (prev_e_ == 1 && e == 0 && rw == 0 && rs == 1) {
+            char ch = (db <= 0x5E) ? static_cast<char>(db + 0x20) : ' ';
+            if (cursor_ < 16) {
+                line1[cursor_] = ch;
+            } else if (cursor_ < 32) {
+                line2[cursor_ - 16] = ch;
             }
+            if (cursor_ < 32) cursor_++;
         }
         prev_e_ = e;
     }
 
 private:
     uint8_t prev_e_ = 0;
-    int row_ = 0;
-    int col_ = 0;
+    int cursor_ = 0;
 };
 
 struct SimHarness {
@@ -112,7 +100,7 @@ struct SimHarness {
         tfp->dump(sim_time++);
         top->clk = 1;
         top->eval();
-        lcd.sample(top->lcd_rs, top->lcd_rw, top->lcd_e, top->lcd_db);
+        lcd.sample(top->lcd_rst, top->lcd_rs, top->lcd_rw, top->lcd_e, top->lcd_db);
         tfp->dump(sim_time++);
     }
 

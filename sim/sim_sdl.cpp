@@ -147,31 +147,21 @@ public:
     std::string line1 = std::string(16, ' ');
     std::string line2 = std::string(16, ' ');
 
-    void sample(uint8_t rs, uint8_t rw, uint8_t e, uint8_t db) {
-        if (prev_e_ == 1 && e == 0 && rw == 0) {
-            if (rs == 0) {
-                if (db == 0x01) {
-                    line1.assign(16, ' ');
-                    line2.assign(16, ' ');
-                    cursor_row_ = 0;
-                    cursor_col_ = 0;
-                } else if (db >= 0x80 && db <= 0x8F) {
-                    cursor_row_ = 0;
-                    cursor_col_ = db - 0x80;
-                } else if (db >= 0xC0 && db <= 0xCF) {
-                    cursor_row_ = 1;
-                    cursor_col_ = db - 0xC0;
-                } else if (db == 0x0C || db == 0x06 || db == 0x38) {
-                    display_on_ = true;
-                }
-            } else {
-                char ch = (db >= 0x20 && db <= 0x7E) ? static_cast<char>(db) : ' ';
-                if (cursor_col_ >= 0 && cursor_col_ < 16) {
-                    if (cursor_row_ == 0) line1[cursor_col_] = ch;
-                    else line2[cursor_col_] = ch;
-                }
-                if (cursor_col_ < 16) cursor_col_++;
+    void sample(uint8_t rst, uint8_t rs, uint8_t rw, uint8_t e, uint8_t db) {
+        if (rst) {
+            line1.assign(16, ' ');
+            line2.assign(16, ' ');
+            cursor_ = 0;
+            display_on_ = true;
+        } else if (prev_e_ == 1 && e == 0 && rw == 0 && rs == 1) {
+            char ch = (db <= 0x5E) ? static_cast<char>(db + 0x20) : ' ';
+            if (cursor_ < 16) {
+                line1[cursor_] = ch;
+            } else if (cursor_ < 32) {
+                line2[cursor_ - 16] = ch;
             }
+            if (cursor_ < 32) cursor_++;
+            display_on_ = true;
         }
         prev_e_ = e;
     }
@@ -180,8 +170,7 @@ public:
 
 private:
     uint8_t prev_e_ = 0;
-    int cursor_row_ = 0;
-    int cursor_col_ = 0;
+    int cursor_ = 0;
     bool display_on_ = false;
 };
 
@@ -314,7 +303,7 @@ int main(int argc, char** argv) {
         if (tfp) tfp->dump(sim_time++);
         top->clk = 1;
         top->eval();
-        lcd.sample(top->lcd_rs, top->lcd_rw, top->lcd_e, top->lcd_db);
+        lcd.sample(top->lcd_rst, top->lcd_rs, top->lcd_rw, top->lcd_e, top->lcd_db);
         if (tfp) tfp->dump(sim_time++);
     };
 
