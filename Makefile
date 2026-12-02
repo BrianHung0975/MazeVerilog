@@ -1,5 +1,5 @@
 VERILATOR := verilator
-RTL       := rtl/maze_32x32_top.v rtl/lcd1602_ctrl.v
+RTL       := rtl/maze_32x32_top.v
 TOP       := maze_32x32_top
 
 SDL_CFLAGS := $(shell pkg-config --cflags sdl2)

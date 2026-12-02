@@ -4,8 +4,7 @@
 
 ## 專案結構
 
-- `rtl/maze_32x32_top.v`：Verilog-2001 頂層模組，包含 32x32 主迷宮 ROM、4x4 密室（內為 2x2 空間）、靠近加速守衛、獨立 16x16 Boss 房、十字與同心圓雙模式攻擊與 `seg_boss` 七段解碼。
-- `rtl/lcd1602_ctrl.v`：標準 HD44780 8-bit 16x2 字元 LCD 控制 FSM。
+- `rtl/maze_32x32_top.v`：Verilog-2001 單一 RTL 檔，包含頂層模組（32x32 主迷宮 ROM、4x4 密室（內為 2x2 空間）、靠近加速守衛、獨立 16x16 Boss 房、十字與同心圓雙模式攻擊與 `seg_boss` 七段解碼）以及標準 HD44780 8-bit 16x2 字元 LCD 控制 FSM（`lcd1602_ctrl`）。
 - `quartus/maze_32x32_top.qsf`：Quartus II 13.0sp1 腳位限制檔（共使用 50 / 54 支 VeriInstrument 輸出腳；`btn_action` 暫填 `PIN_222`，`seg_boss[3:0]` 待對照 SMIMS 手冊填入 `output49`～`output52` 腳位）。
 - `sim/sim_sdl.cpp`：Verilator + SDL2 互動模擬器，繪製 16x16 點陣 LED、8-bit 16x2 綠底字元 LCD、Boss 血量七段顯示器與雙模式除錯小地圖（主迷宮 32x32 / Boss 房 16x16）。
 - `sim/tb_maze.cpp`：自動化 C++ 測試程式，驗證所有機關、LCD 附近雷達與七段顯示器並產生 `build/maze_test.vcd`。
