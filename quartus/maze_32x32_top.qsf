@@ -10,7 +10,6 @@ set_location_assignment PIN_226 -to btn_up
 set_location_assignment PIN_225 -to btn_down
 set_location_assignment PIN_224 -to btn_left
 set_location_assignment PIN_223 -to btn_right
-# NOTE: Provisional pin for input4 (btn_action); verify against SMIMS VLA-USB manual Ch.5 before flashing
 set_location_assignment PIN_222 -to btn_action
 
 # --- Matrix LED 16x16 Row (output0 ~ output15) ---
@@ -66,11 +65,10 @@ set_location_assignment PIN_238 -to lcd_db[0]
 set_location_assignment PIN_237 -to seg_boss[6]
 set_location_assignment PIN_236 -to seg_boss[5]
 set_location_assignment PIN_235 -to seg_boss[4]
-# TODO: Assign output49 ~ output52 pins from SMIMS VLA-USB manual Ch.5 before Quartus compilation:
-# set_location_assignment PIN_xxx -to seg_boss[3]
-# set_location_assignment PIN_xxx -to seg_boss[2]
-# set_location_assignment PIN_xxx -to seg_boss[1]
-# set_location_assignment PIN_xxx -to seg_boss[0]
+set_location_assignment PIN_234 -to seg_boss[3]
+set_location_assignment PIN_233 -to seg_boss[2]
+set_location_assignment PIN_74 -to seg_boss[1]
+set_location_assignment PIN_75 -to seg_boss[0]
 
 # --- Unused Pins Protection ---
 set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
