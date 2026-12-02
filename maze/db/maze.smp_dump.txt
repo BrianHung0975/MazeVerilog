@@ -1,0 +1,29 @@
+
+State Machine - |maze|msg_code
+Name msg_code.MSG_NEED_KEY msg_code.MSG_GAMEOVER msg_code.MSG_VICTORY msg_code.MSG_GUARD_KO msg_code.MSG_HIT msg_code.MSG_BOSS_DEAD msg_code.MSG_POTION msg_code.MSG_SWORD msg_code.MSG_SECRET msg_code.MSG_DOOR msg_code.MSG_KEY msg_code.MSG_NONE 
+msg_code.MSG_NONE 0 0 0 0 0 0 0 0 0 0 0 0 
+msg_code.MSG_KEY 0 0 0 0 0 0 0 0 0 0 1 1 
+msg_code.MSG_DOOR 0 0 0 0 0 0 0 0 0 1 0 1 
+msg_code.MSG_SECRET 0 0 0 0 0 0 0 0 1 0 0 1 
+msg_code.MSG_SWORD 0 0 0 0 0 0 0 1 0 0 0 1 
+msg_code.MSG_POTION 0 0 0 0 0 0 1 0 0 0 0 1 
+msg_code.MSG_BOSS_DEAD 0 0 0 0 0 1 0 0 0 0 0 1 
+msg_code.MSG_HIT 0 0 0 0 1 0 0 0 0 0 0 1 
+msg_code.MSG_GUARD_KO 0 0 0 1 0 0 0 0 0 0 0 1 
+msg_code.MSG_VICTORY 0 0 1 0 0 0 0 0 0 0 0 1 
+msg_code.MSG_GAMEOVER 0 1 0 0 0 0 0 0 0 0 0 1 
+msg_code.MSG_NEED_KEY 1 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |maze|facing
+Name facing.00 facing.10 facing.01 facing.11 
+facing.11 0 0 0 0 
+facing.01 0 0 1 1 
+facing.10 0 1 0 1 
+facing.00 1 0 0 1 
+
+State Machine - |maze|lcd1602_ctrl:u_lcd|state
+Name state.S_IDLE state.S_FALL state.S_SETUP state.S_RST_PULSE 
+state.S_RST_PULSE 0 0 0 0 
+state.S_SETUP 0 0 1 1 
+state.S_FALL 0 1 0 1 
+state.S_IDLE 1 0 0 1 

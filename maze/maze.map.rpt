@@ -1,0 +1,585 @@
+Analysis & Synthesis report for maze
+Wed Dec 02 17:30:38 2026
+Quartus II Version 9.0 Build 132 02/25/2009 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. State Machine - |maze|msg_code
+  8. State Machine - |maze|facing
+  9. State Machine - |maze|lcd1602_ctrl:u_lcd|state
+ 10. Registers Removed During Synthesis
+ 11. Removed Registers Triggering Further Register Optimizations
+ 12. General Register Statistics
+ 13. Inverted Register Statistics
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Parameter Settings for User Entity Instance: Top-level Entity: |maze
+ 16. Port Connectivity Checks: "lcd1602_ctrl:u_lcd"
+ 17. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                          ;
++-----------------------------+-----------------------------------------+
+; Analysis & Synthesis Status ; Successful - Wed Dec 02 17:30:37 2026   ;
+; Quartus II Version          ; 9.0 Build 132 02/25/2009 SJ Web Edition ;
+; Revision Name               ; maze                                    ;
+; Top-level Entity Name       ; maze                                    ;
+; Family                      ; Cyclone                                 ;
+; Total logic elements        ; 4,020                                   ;
+; Total pins                  ; 61                                      ;
+; Total virtual pins          ; 0                                       ;
+; Total memory bits           ; 0                                       ;
+; Total PLLs                  ; 0                                       ;
++-----------------------------+-----------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                            ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Option                                                         ; Setting            ; Default Value      ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Device                                                         ; EP1C6Q240C8        ;                    ;
+; Top-level entity name                                          ; maze               ; maze               ;
+; Family name                                                    ; Cyclone            ; Stratix II         ;
+; Use Generated Physical Constraints File                        ; Off                ;                    ;
+; Use smart compilation                                          ; Off                ; Off                ;
+; Restructure Multiplexers                                       ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                            ; Off                ; Off                ;
+; Preserve fewer node names                                      ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                      ; Off                ; Off                ;
+; Verilog Version                                                ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                   ; VHDL93             ; VHDL93             ;
+; State Machine Processing                                       ; Auto               ; Auto               ;
+; Safe State Machine                                             ; Off                ; Off                ;
+; Extract Verilog State Machines                                 ; On                 ; On                 ;
+; Extract VHDL State Machines                                    ; On                 ; On                 ;
+; Ignore Verilog initial constructs                              ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                     ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                 ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                        ; On                 ; On                 ;
+; Parallel Synthesis                                             ; Off                ; Off                ;
+; NOT Gate Push-Back                                             ; On                 ; On                 ;
+; Power-Up Don't Care                                            ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                   ; Off                ; Off                ;
+; Remove Duplicate Registers                                     ; On                 ; On                 ;
+; Ignore CARRY Buffers                                           ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                         ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                          ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                      ; Off                ; Off                ;
+; Ignore LCELL Buffers                                           ; Off                ; Off                ;
+; Ignore SOFT Buffers                                            ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                 ; Off                ; Off                ;
+; Optimization Technique                                         ; Balanced           ; Balanced           ;
+; Carry Chain Length                                             ; 70                 ; 70                 ;
+; Auto Carry Chains                                              ; On                 ; On                 ;
+; Auto Open-Drain Pins                                           ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                          ; Off                ; Off                ;
+; Auto ROM Replacement                                           ; On                 ; On                 ;
+; Auto RAM Replacement                                           ; On                 ; On                 ;
+; Auto Shift Register Replacement                                ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                  ; On                 ; On                 ;
+; Strict RAM Replacement                                         ; Off                ; Off                ;
+; Allow Synchronous Control Signals                              ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                         ; Off                ; Off                ;
+; Auto RAM Block Balancing                                       ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                              ; Off                ; Off                ;
+; Auto Resource Sharing                                          ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                  ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing            ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives              ; Off                ; Off                ;
+; Show Parameter Settings Tables in Synthesis Report             ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                             ; Off                ; Off                ;
+; Synchronization Register Chain Length                          ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                   ; Normal compilation ; Normal compilation ;
+; HDL message level                                              ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report       ; 100                ; 100                ;
+; Number of Inverted Registers Reported in Synthesis Report      ; 100                ; 100                ;
+; Clock MUX Protection                                           ; On                 ; On                 ;
+; Block Design Naming                                            ; Auto               ; Auto               ;
+; Synthesis Effort                                               ; Auto               ; Auto               ;
+; Allows Asynchronous Clear Usage For Shift Register Replacement ; On                 ; On                 ;
+; Analysis & Synthesis Message Level                             ; Medium             ; Medium             ;
++----------------------------------------------------------------+--------------------+--------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                    ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------+
+; maze.v                           ; yes             ; User Verilog HDL File  ; C:/Documents and Settings/Administrator/Desktop/maze/maze.v ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Total logic elements                        ; 4020        ;
+;     -- Combinational with no register       ; 3694        ;
+;     -- Register only                        ; 174         ;
+;     -- Combinational with a register        ; 152         ;
+;                                             ;             ;
+; Logic element usage by number of LUT inputs ;             ;
+;     -- 4 input functions                    ; 2514        ;
+;     -- 3 input functions                    ; 824         ;
+;     -- 2 input functions                    ; 449         ;
+;     -- 1 input functions                    ; 57          ;
+;     -- 0 input functions                    ; 2           ;
+;                                             ;             ;
+; Logic elements by mode                      ;             ;
+;     -- normal mode                          ; 3657        ;
+;     -- arithmetic mode                      ; 363         ;
+;     -- qfbk mode                            ; 0           ;
+;     -- register cascade mode                ; 0           ;
+;     -- synchronous clear/load mode          ; 43          ;
+;     -- asynchronous clear/load mode         ; 326         ;
+;                                             ;             ;
+; Total registers                             ; 326         ;
+; Total logic cells in carry chains           ; 436         ;
+; I/O pins                                    ; 61          ;
+; Maximum fan-out node                        ; cam_x[0]~11 ;
+; Maximum fan-out                             ; 352         ;
+; Total fan-out                               ; 14638       ;
+; Average fan-out                             ; 3.59        ;
++---------------------------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                        ;
++----------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+------------+--------------------------+--------------+
+; Compilation Hierarchy Node ; Logic Cells ; LC Registers ; Memory Bits ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Packed LCs ; Full Hierarchy Name      ; Library Name ;
++----------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+------------+--------------------------+--------------+
+; |maze                      ; 4020 (3677) ; 326          ; 0           ; 61   ; 0            ; 3694 (3495)  ; 174 (56)          ; 152 (126)        ; 436 (431)       ; 0 (0)      ; |maze                    ; work         ;
+;    |lcd1602_ctrl:u_lcd|    ; 343 (343)   ; 144          ; 0           ; 0    ; 0            ; 199 (199)    ; 118 (118)         ; 26 (26)          ; 5 (5)           ; 0 (0)      ; |maze|lcd1602_ctrl:u_lcd ; work         ;
++----------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+------------+--------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |maze|msg_code                                                                                                                                                                                                                                                                ;
++------------------------+-----------------------+-----------------------+----------------------+-----------------------+------------------+------------------------+---------------------+--------------------+---------------------+-------------------+------------------+-------------------+
+; Name                   ; msg_code.MSG_NEED_KEY ; msg_code.MSG_GAMEOVER ; msg_code.MSG_VICTORY ; msg_code.MSG_GUARD_KO ; msg_code.MSG_HIT ; msg_code.MSG_BOSS_DEAD ; msg_code.MSG_POTION ; msg_code.MSG_SWORD ; msg_code.MSG_SECRET ; msg_code.MSG_DOOR ; msg_code.MSG_KEY ; msg_code.MSG_NONE ;
++------------------------+-----------------------+-----------------------+----------------------+-----------------------+------------------+------------------------+---------------------+--------------------+---------------------+-------------------+------------------+-------------------+
+; msg_code.MSG_NONE      ; 0                     ; 0                     ; 0                    ; 0                     ; 0                ; 0                      ; 0                   ; 0                  ; 0                   ; 0                 ; 0                ; 0                 ;
+; msg_code.MSG_KEY       ; 0                     ; 0                     ; 0                    ; 0                     ; 0                ; 0                      ; 0                   ; 0                  ; 0                   ; 0                 ; 1                ; 1                 ;
+; msg_code.MSG_DOOR      ; 0                     ; 0                     ; 0                    ; 0                     ; 0                ; 0                      ; 0                   ; 0                  ; 0                   ; 1                 ; 0                ; 1                 ;
+; msg_code.MSG_SECRET    ; 0                     ; 0                     ; 0                    ; 0                     ; 0                ; 0                      ; 0                   ; 0                  ; 1                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_SWORD     ; 0                     ; 0                     ; 0                    ; 0                     ; 0                ; 0                      ; 0                   ; 1                  ; 0                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_POTION    ; 0                     ; 0                     ; 0                    ; 0                     ; 0                ; 0                      ; 1                   ; 0                  ; 0                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_BOSS_DEAD ; 0                     ; 0                     ; 0                    ; 0                     ; 0                ; 1                      ; 0                   ; 0                  ; 0                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_HIT       ; 0                     ; 0                     ; 0                    ; 0                     ; 1                ; 0                      ; 0                   ; 0                  ; 0                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_GUARD_KO  ; 0                     ; 0                     ; 0                    ; 1                     ; 0                ; 0                      ; 0                   ; 0                  ; 0                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_VICTORY   ; 0                     ; 0                     ; 1                    ; 0                     ; 0                ; 0                      ; 0                   ; 0                  ; 0                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_GAMEOVER  ; 0                     ; 1                     ; 0                    ; 0                     ; 0                ; 0                      ; 0                   ; 0                  ; 0                   ; 0                 ; 0                ; 1                 ;
+; msg_code.MSG_NEED_KEY  ; 1                     ; 0                     ; 0                    ; 0                     ; 0                ; 0                      ; 0                   ; 0                  ; 0                   ; 0                 ; 0                ; 1                 ;
++------------------------+-----------------------+-----------------------+----------------------+-----------------------+------------------+------------------------+---------------------+--------------------+---------------------+-------------------+------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------+
+; State Machine - |maze|facing                              ;
++-----------+-----------+-----------+-----------+-----------+
+; Name      ; facing.00 ; facing.10 ; facing.01 ; facing.11 ;
++-----------+-----------+-----------+-----------+-----------+
+; facing.11 ; 0         ; 0         ; 0         ; 0         ;
+; facing.01 ; 0         ; 0         ; 1         ; 1         ;
+; facing.10 ; 0         ; 1         ; 0         ; 1         ;
+; facing.00 ; 1         ; 0         ; 0         ; 1         ;
++-----------+-----------+-----------+-----------+-----------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------+
+; State Machine - |maze|lcd1602_ctrl:u_lcd|state                                      ;
++-------------------+--------------+--------------+---------------+-------------------+
+; Name              ; state.S_IDLE ; state.S_FALL ; state.S_SETUP ; state.S_RST_PULSE ;
++-------------------+--------------+--------------+---------------+-------------------+
+; state.S_RST_PULSE ; 0            ; 0            ; 0             ; 0                 ;
+; state.S_SETUP     ; 0            ; 0            ; 1             ; 1                 ;
+; state.S_FALL      ; 0            ; 1            ; 0             ; 1                 ;
+; state.S_IDLE      ; 1            ; 0            ; 0             ; 1                 ;
++-------------------+--------------+--------------+---------------+-------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                                                                                                                     ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------+
+; Register name                                                                                                                                                                                         ; Reason for Removal                             ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------+
+; lcd1602_ctrl:u_lcd|latched_l1[6..7,14..15,22..28,30..31,34..35,38..40,42,46..47,49..53,55..60,62..63,65..67,70..72,74,78..79,82,84..85,87..92,94..95,102..104,106,110..115,117,119..122,124..125,127] ; Stuck at GND due to stuck port data_in         ;
+; lcd1602_ctrl:u_lcd|latched_l2[4,7,15,23,31,39,47,55,63,71,79,87,95,103,111,117,119,125,127]                                                                                                           ; Stuck at GND due to stuck port data_in         ;
+; boss_y[4]                                                                                                                                                                                             ; Stuck at GND due to stuck port data_in         ;
+; lcd1602_ctrl:u_lcd|latched_l1[13]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[20]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[20]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[21]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[21]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[29]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[29]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[36]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[36]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[37]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[37]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[41]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[41]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[43]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[43]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[44]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[44]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[45]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[45]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[48]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[48]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[54]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[54]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[61]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[61]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[68]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[68]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[69]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[69]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[73]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[73]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[75]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[75]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[76]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[76]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[77]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[77]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[80]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[80]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[81]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[81]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[83]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[83]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[86]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[86]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[93]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[93]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[100] ;
+; lcd1602_ctrl:u_lcd|latched_l1[100]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[101] ;
+; lcd1602_ctrl:u_lcd|latched_l1[101]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[105] ;
+; lcd1602_ctrl:u_lcd|latched_l1[105]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[107] ;
+; lcd1602_ctrl:u_lcd|latched_l1[107]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l2[118] ;
+; lcd1602_ctrl:u_lcd|latched_l2[118]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[109] ;
+; lcd1602_ctrl:u_lcd|latched_l1[109]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[116] ;
+; lcd1602_ctrl:u_lcd|latched_l1[116]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[118] ;
+; lcd1602_ctrl:u_lcd|latched_l1[118]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[123] ;
+; lcd1602_ctrl:u_lcd|latched_l1[123]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[108] ;
+; lcd1602_ctrl:u_lcd|latched_l1[108]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l2[126] ;
+; lcd1602_ctrl:u_lcd|latched_l2[126]                                                                                                                                                                    ; Merged with lcd1602_ctrl:u_lcd|latched_l1[4]   ;
+; lcd1602_ctrl:u_lcd|latched_l1[4]                                                                                                                                                                      ; Merged with lcd1602_ctrl:u_lcd|latched_l1[5]   ;
+; lcd1602_ctrl:u_lcd|latched_l1[5]                                                                                                                                                                      ; Merged with lcd1602_ctrl:u_lcd|latched_l1[12]  ;
+; lcd1602_ctrl:u_lcd|latched_l1[12]                                                                                                                                                                     ; Merged with lcd1602_ctrl:u_lcd|latched_l1[126] ;
+; boss_y[0..1]                                                                                                                                                                                          ; Merged with boss_y[2]                          ;
+; lcd1602_ctrl:u_lcd|latched_l2[2]                                                                                                                                                                      ; Merged with lcd1602_ctrl:u_lcd|latched_l2[6]   ;
+; lcd1602_ctrl:u_lcd|latched_l2[1]                                                                                                                                                                      ; Merged with lcd1602_ctrl:u_lcd|latched_l2[3]   ;
+; lcd1602_ctrl:u_lcd|lcd_db[7]                                                                                                                                                                          ; Stuck at GND due to stuck port data_in         ;
+; msg_code~316                                                                                                                                                                                          ; Lost fanout                                    ;
+; msg_code~317                                                                                                                                                                                          ; Lost fanout                                    ;
+; msg_code~318                                                                                                                                                                                          ; Lost fanout                                    ;
+; msg_code~319                                                                                                                                                                                          ; Lost fanout                                    ;
+; facing~34                                                                                                                                                                                             ; Lost fanout                                    ;
+; facing~35                                                                                                                                                                                             ; Lost fanout                                    ;
+; lcd1602_ctrl:u_lcd|state~19                                                                                                                                                                           ; Lost fanout                                    ;
+; lcd1602_ctrl:u_lcd|state~20                                                                                                                                                                           ; Lost fanout                                    ;
+; lcd1602_ctrl:u_lcd|state~21                                                                                                                                                                           ; Lost fanout                                    ;
+; fast_cnt[0]                                                                                                                                                                                           ; Merged with cnt[0]                             ;
+; fast_cnt[1]                                                                                                                                                                                           ; Merged with cnt[1]                             ;
+; fast_cnt[2]                                                                                                                                                                                           ; Merged with cnt[2]                             ;
+; cnt[9..23]                                                                                                                                                                                            ; Lost fanout                                    ;
+; Total Number of Removed Registers = 162                                                                                                                                                               ;                                                ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                             ;
++------------------------------------+---------------------------+----------------------------------------+
+; Register name                      ; Reason for Removal        ; Registers Removed due to This Register ;
++------------------------------------+---------------------------+----------------------------------------+
+; lcd1602_ctrl:u_lcd|latched_l1[127] ; Stuck at GND              ; lcd1602_ctrl:u_lcd|lcd_db[7]           ;
+;                                    ; due to stuck port data_in ;                                        ;
++------------------------------------+---------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 326   ;
+; Number of registers using Synchronous Clear  ; 1     ;
+; Number of registers using Synchronous Load   ; 42    ;
+; Number of registers using Asynchronous Clear ; 326   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 205   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; g2_x[0]                                 ; 9       ;
+; g2_x[2]                                 ; 17      ;
+; g2_x[1]                                 ; 9       ;
+; g2_x[4]                                 ; 24      ;
+; g1_x[0]                                 ; 8       ;
+; g1_x[1]                                 ; 11      ;
+; g1_x[2]                                 ; 16      ;
+; g0_y[1]                                 ; 8       ;
+; g0_y[0]                                 ; 8       ;
+; g0_y[2]                                 ; 9       ;
+; py[0]                                   ; 32      ;
+; px[0]                                   ; 72      ;
+; boss_hp[2]                              ; 12      ;
+; boss_hp[0]                              ; 13      ;
+; player_hp[1]                            ; 11      ;
+; player_hp[0]                            ; 8       ;
+; boss_x[2]                               ; 48      ;
+; boss_x[1]                               ; 61      ;
+; boss_x[0]                               ; 77      ;
+; boss_y[2]                               ; 29      ;
+; g2_hp[1]                                ; 5       ;
+; g1_hp[1]                                ; 6       ;
+; g0_hp[1]                                ; 4       ;
+; slash_vis_y[0]                          ; 1       ;
+; slash_vis_x[0]                          ; 2       ;
+; lcd1602_ctrl:u_lcd|lcd_rst              ; 2       ;
+; g2_dir                                  ; 9       ;
+; g0_dir                                  ; 8       ;
+; Total number of inverted registers = 28 ;         ;
++-----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |maze|py[3]                ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 21 LEs               ; 21 LEs                 ; Yes        ; |maze|slash_cnt[11]        ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |maze|step_tens[0]         ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |maze|step_ones[2]         ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |maze|boss_x[4]            ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |maze|g0_y[3]              ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |maze|g1_x[4]              ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |maze|invuln_cnt[1]        ;
+; 7:1                ; 3 bits    ; 12 LEs        ; 3 LEs                ; 9 LEs                  ; Yes        ; |maze|boss_phase[2]        ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |maze|player_hp[3]         ;
+; 16:1               ; 3 bits    ; 30 LEs        ; 3 LEs                ; 27 LEs                 ; Yes        ; |maze|msg_timer[0]         ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |maze|py[0]                ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |maze|boss_x[2]            ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |maze|g2_x[0]              ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |maze|g0_y[2]              ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |maze|g1_x[0]              ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |maze|lcd_line2[112]       ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |maze|mat_col~642          ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |maze|ring_r[2]            ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~15                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~29                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~37                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~46                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~57                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~67                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~78                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~86                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~98                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~106               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~119               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~126               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~139               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~146               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~159               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~166               ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|rx~9                 ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |maze|lcd_line2~284        ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|ry~15                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |maze|ry~8                 ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |maze|lcd_line2~429        ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |maze|mat_row~1            ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |maze|mat_row~12           ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |maze|lcd_line2~289        ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |maze|cam_y[0]             ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |maze|cam_x[4]             ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |maze|lcd_line2[110]       ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |maze|lcd_line2[17]        ;
+; 4:1                ; 42 bits   ; 84 LEs        ; 84 LEs               ; 0 LEs                  ; No         ; |maze|lcd_line2[75]        ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 9 LEs                ; 0 LEs                  ; No         ; |maze|lcd_line2[35]        ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; No         ; |maze|lcd_line2[76]        ;
+; 6:1                ; 5 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; No         ; |maze|next_y[0]            ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; No         ; |maze|Selector2            ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; No         ; |maze|Selector7            ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |maze|lcd_line2[54]        ;
+; 6:1                ; 3 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |maze|lcd_line2[51]        ;
+; 6:1                ; 13 bits   ; 52 LEs        ; 52 LEs               ; 0 LEs                  ; No         ; |maze|lcd_line2[33]        ;
+; 7:1                ; 3 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |maze|lcd_line2[59]        ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |maze|lcd_line2[11]        ;
+; 8:1                ; 5 bits    ; 25 LEs        ; 10 LEs               ; 15 LEs                 ; No         ; |maze|next_x[2]            ;
+; 7:1                ; 8 bits    ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |maze|lcd_line2[57]        ;
+; 8:1                ; 6 bits    ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |maze|lcd_line2[40]        ;
+; 9:1                ; 4 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; No         ; |maze|facing~14            ;
+; 20:1               ; 8 bits    ; 104 LEs       ; 64 LEs               ; 40 LEs                 ; No         ; |maze|msg_code~294         ;
+; 20:1               ; 2 bits    ; 26 LEs        ; 4 LEs                ; 22 LEs                 ; No         ; |maze|msg_code~298         ;
+; 20:1               ; 2 bits    ; 26 LEs        ; 10 LEs               ; 16 LEs                 ; No         ; |maze|msg_code~290         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+
+
++----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |maze ;
++----------------+-------+---------------------------------------------+
+; Parameter Name ; Value ; Type                                        ;
++----------------+-------+---------------------------------------------+
+; SIM_SHIFT      ; 14    ; Signed Integer                              ;
++----------------+-------+---------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------+
+; Port Connectivity Checks: "lcd1602_ctrl:u_lcd"    ;
++-----------------+-------+----------+--------------+
+; Port            ; Type  ; Severity ; Details      ;
++-----------------+-------+----------+--------------+
+; line1[109..107] ; Input ; Info     ; Stuck at VCC ;
+; line1[101..100] ; Input ; Info     ; Stuck at VCC ;
+; line1[81..80]   ; Input ; Info     ; Stuck at VCC ;
+; line1[77..75]   ; Input ; Info     ; Stuck at VCC ;
+; line1[69..68]   ; Input ; Info     ; Stuck at VCC ;
+; line1[45..43]   ; Input ; Info     ; Stuck at VCC ;
+; line1[37..36]   ; Input ; Info     ; Stuck at VCC ;
+; line1[21..20]   ; Input ; Info     ; Stuck at VCC ;
+; line1[13..12]   ; Input ; Info     ; Stuck at VCC ;
+; line1[5..4]     ; Input ; Info     ; Stuck at VCC ;
+; line1[125..124] ; Input ; Info     ; Stuck at GND ;
+; line1[122..119] ; Input ; Info     ; Stuck at GND ;
+; line1[115..110] ; Input ; Info     ; Stuck at GND ;
+; line1[104..102] ; Input ; Info     ; Stuck at GND ;
+; line1[95..94]   ; Input ; Info     ; Stuck at GND ;
+; line1[92..87]   ; Input ; Info     ; Stuck at GND ;
+; line1[85..84]   ; Input ; Info     ; Stuck at GND ;
+; line1[79..78]   ; Input ; Info     ; Stuck at GND ;
+; line1[72..70]   ; Input ; Info     ; Stuck at GND ;
+; line1[67..65]   ; Input ; Info     ; Stuck at GND ;
+; line1[63..62]   ; Input ; Info     ; Stuck at GND ;
+; line1[60..55]   ; Input ; Info     ; Stuck at GND ;
+; line1[53..49]   ; Input ; Info     ; Stuck at GND ;
+; line1[47..46]   ; Input ; Info     ; Stuck at GND ;
+; line1[40..38]   ; Input ; Info     ; Stuck at GND ;
+; line1[35..34]   ; Input ; Info     ; Stuck at GND ;
+; line1[31..30]   ; Input ; Info     ; Stuck at GND ;
+; line1[28..22]   ; Input ; Info     ; Stuck at GND ;
+; line1[15..14]   ; Input ; Info     ; Stuck at GND ;
+; line1[7..6]     ; Input ; Info     ; Stuck at GND ;
+; line1[127]      ; Input ; Info     ; Stuck at GND ;
+; line1[126]      ; Input ; Info     ; Stuck at VCC ;
+; line1[123]      ; Input ; Info     ; Stuck at VCC ;
+; line1[118]      ; Input ; Info     ; Stuck at VCC ;
+; line1[117]      ; Input ; Info     ; Stuck at GND ;
+; line1[116]      ; Input ; Info     ; Stuck at VCC ;
+; line1[106]      ; Input ; Info     ; Stuck at GND ;
+; line1[105]      ; Input ; Info     ; Stuck at VCC ;
+; line1[93]       ; Input ; Info     ; Stuck at VCC ;
+; line1[86]       ; Input ; Info     ; Stuck at VCC ;
+; line1[83]       ; Input ; Info     ; Stuck at VCC ;
+; line1[82]       ; Input ; Info     ; Stuck at GND ;
+; line1[74]       ; Input ; Info     ; Stuck at GND ;
+; line1[73]       ; Input ; Info     ; Stuck at VCC ;
+; line1[61]       ; Input ; Info     ; Stuck at VCC ;
+; line1[54]       ; Input ; Info     ; Stuck at VCC ;
+; line1[48]       ; Input ; Info     ; Stuck at VCC ;
+; line1[42]       ; Input ; Info     ; Stuck at GND ;
+; line1[41]       ; Input ; Info     ; Stuck at VCC ;
+; line1[29]       ; Input ; Info     ; Stuck at VCC ;
+; line2[127]      ; Input ; Info     ; Stuck at GND ;
+; line2[126]      ; Input ; Info     ; Stuck at VCC ;
+; line2[125]      ; Input ; Info     ; Stuck at GND ;
+; line2[119]      ; Input ; Info     ; Stuck at GND ;
+; line2[118]      ; Input ; Info     ; Stuck at VCC ;
+; line2[117]      ; Input ; Info     ; Stuck at GND ;
+; line2[111]      ; Input ; Info     ; Stuck at GND ;
+; line2[103]      ; Input ; Info     ; Stuck at GND ;
+; line2[95]       ; Input ; Info     ; Stuck at GND ;
+; line2[87]       ; Input ; Info     ; Stuck at GND ;
+; line2[79]       ; Input ; Info     ; Stuck at GND ;
+; line2[71]       ; Input ; Info     ; Stuck at GND ;
+; line2[63]       ; Input ; Info     ; Stuck at GND ;
+; line2[55]       ; Input ; Info     ; Stuck at GND ;
+; line2[47]       ; Input ; Info     ; Stuck at GND ;
+; line2[39]       ; Input ; Info     ; Stuck at GND ;
+; line2[31]       ; Input ; Info     ; Stuck at GND ;
+; line2[23]       ; Input ; Info     ; Stuck at GND ;
+; line2[15]       ; Input ; Info     ; Stuck at GND ;
+; line2[7]        ; Input ; Info     ; Stuck at GND ;
+; line2[4]        ; Input ; Info     ; Stuck at GND ;
++-----------------+-------+----------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 9.0 Build 132 02/25/2009 SJ Web Edition
+    Info: Processing started: Wed Dec 02 17:29:33 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off maze -c maze
+Info: Found 2 design units, including 2 entities, in source file maze.v
+    Info: Found entity 1: maze
+    Info: Found entity 2: lcd1602_ctrl
+Info: Elaborating entity "maze" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at maze.v(29): truncated value with size 32 to match size of target (18)
+Warning (10230): Verilog HDL assignment warning at maze.v(30): truncated value with size 32 to match size of target (22)
+Warning (10230): Verilog HDL assignment warning at maze.v(31): truncated value with size 32 to match size of target (21)
+Info (10264): Verilog HDL Case Statement information at maze.v(785): all case item expressions in this case statement are onehot
+Info: Elaborating entity "lcd1602_ctrl" for hierarchy "lcd1602_ctrl:u_lcd"
+Warning: Output pins are stuck at VCC or GND
+    Warning (13410): Pin "lcd_rw" is stuck at GND
+    Warning (13410): Pin "lcd_db[7]" is stuck at GND
+Info: Registers with preset signals will power-up high
+Info: 24 registers lost all their fanouts during netlist optimizations. The first 24 are displayed below.
+    Info: Register "msg_code~316" lost all its fanouts during netlist optimizations.
+    Info: Register "msg_code~317" lost all its fanouts during netlist optimizations.
+    Info: Register "msg_code~318" lost all its fanouts during netlist optimizations.
+    Info: Register "msg_code~319" lost all its fanouts during netlist optimizations.
+    Info: Register "facing~34" lost all its fanouts during netlist optimizations.
+    Info: Register "facing~35" lost all its fanouts during netlist optimizations.
+    Info: Register "lcd1602_ctrl:u_lcd|state~19" lost all its fanouts during netlist optimizations.
+    Info: Register "lcd1602_ctrl:u_lcd|state~20" lost all its fanouts during netlist optimizations.
+    Info: Register "lcd1602_ctrl:u_lcd|state~21" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[9]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[10]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[11]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[12]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[13]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[14]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[15]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[16]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[17]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[18]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[19]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[20]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[21]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[22]" lost all its fanouts during netlist optimizations.
+    Info: Register "cnt[23]" lost all its fanouts during netlist optimizations.
+Info: Implemented 4081 device resources after synthesis - the final resource count might be different
+    Info: Implemented 8 input pins
+    Info: Implemented 53 output pins
+    Info: Implemented 4020 logic cells
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 178 megabytes
+    Info: Processing ended: Wed Dec 02 17:30:38 2026
+    Info: Elapsed time: 00:01:05
+    Info: Total CPU time (on all processors): 00:00:27
+
+

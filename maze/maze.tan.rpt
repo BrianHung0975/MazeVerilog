@@ -1,0 +1,673 @@
+Classic Timing Analyzer report for maze
+Wed Dec 02 17:31:17 2026
+Quartus II Version 9.0 Build 132 02/25/2009 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: 'clk'
+  6. tsu
+  7. tco
+  8. tpd
+  9. th
+ 10. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                       ;
++------------------------------+-------+---------------+----------------------------------+------------+---------------------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                      ; From       ; To                              ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+----------------------------------+------------+---------------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 6.506 ns                         ; btn_right  ; btn_sync[0]                     ; --         ; clk      ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 45.675 ns                        ; px[3]      ; mat_col[3]                      ; clk        ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 16.339 ns                        ; sw_row_inv ; mat_row[8]                      ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; -4.896 ns                        ; btn_action ; btn_sync[4]                     ; --         ; clk      ; 0            ;
+; Clock Setup: 'clk'           ; N/A   ; None          ; 49.92 MHz ( period = 20.032 ns ) ; px[0]      ; lcd1602_ctrl:u_lcd|state.S_IDLE ; clk        ; clk      ; 0            ;
+; Total number of failed paths ;       ;               ;                                  ;            ;                                 ;            ;          ; 0            ;
++------------------------------+-------+---------------+----------------------------------+------------+---------------------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP1C6Q240C8        ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; Off                ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                          ; Near End           ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; clk             ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'clk'                                                                                                                                                                                                                                              ;
++-----------------------------------------+-----------------------------------------------------+--------------+--------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From         ; To                                   ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+--------------+--------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A                                     ; 49.92 MHz ( period = 20.032 ns )                    ; px[0]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.804 ns               ;
+; N/A                                     ; 50.21 MHz ( period = 19.918 ns )                    ; py[0]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.690 ns               ;
+; N/A                                     ; 50.35 MHz ( period = 19.861 ns )                    ; py[1]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.633 ns               ;
+; N/A                                     ; 50.94 MHz ( period = 19.632 ns )                    ; px[1]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.404 ns               ;
+; N/A                                     ; 51.02 MHz ( period = 19.602 ns )                    ; px[0]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 19.374 ns               ;
+; N/A                                     ; 51.22 MHz ( period = 19.522 ns )                    ; g2_x[1]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.294 ns               ;
+; N/A                                     ; 51.25 MHz ( period = 19.511 ns )                    ; py[4]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.283 ns               ;
+; N/A                                     ; 51.31 MHz ( period = 19.488 ns )                    ; py[0]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 19.260 ns               ;
+; N/A                                     ; 51.46 MHz ( period = 19.431 ns )                    ; py[1]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 19.203 ns               ;
+; N/A                                     ; 51.57 MHz ( period = 19.392 ns )                    ; py[2]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.164 ns               ;
+; N/A                                     ; 51.68 MHz ( period = 19.350 ns )                    ; py[3]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.122 ns               ;
+; N/A                                     ; 51.72 MHz ( period = 19.334 ns )                    ; g1_x[0]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.106 ns               ;
+; N/A                                     ; 51.78 MHz ( period = 19.313 ns )                    ; g2_x[0]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.085 ns               ;
+; N/A                                     ; 51.83 MHz ( period = 19.293 ns )                    ; px[2]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.065 ns               ;
+; N/A                                     ; 51.87 MHz ( period = 19.280 ns )                    ; px[3]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 19.052 ns               ;
+; N/A                                     ; 52.08 MHz ( period = 19.202 ns )                    ; px[1]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.974 ns               ;
+; N/A                                     ; 52.15 MHz ( period = 19.175 ns )                    ; px[4]        ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.947 ns               ;
+; N/A                                     ; 52.38 MHz ( period = 19.092 ns )                    ; g2_x[1]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.864 ns               ;
+; N/A                                     ; 52.41 MHz ( period = 19.081 ns )                    ; py[4]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.853 ns               ;
+; N/A                                     ; 52.49 MHz ( period = 19.053 ns )                    ; g1_x[1]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.825 ns               ;
+; N/A                                     ; 52.55 MHz ( period = 19.029 ns )                    ; g2_x[2]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.801 ns               ;
+; N/A                                     ; 52.69 MHz ( period = 18.978 ns )                    ; g1_x[2]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.750 ns               ;
+; N/A                                     ; 52.74 MHz ( period = 18.962 ns )                    ; py[2]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.734 ns               ;
+; N/A                                     ; 52.84 MHz ( period = 18.925 ns )                    ; g0_y[1]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.697 ns               ;
+; N/A                                     ; 52.85 MHz ( period = 18.920 ns )                    ; py[3]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.692 ns               ;
+; N/A                                     ; 52.90 MHz ( period = 18.904 ns )                    ; g1_x[0]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.676 ns               ;
+; N/A                                     ; 52.90 MHz ( period = 18.902 ns )                    ; g1_x[3]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.674 ns               ;
+; N/A                                     ; 52.96 MHz ( period = 18.883 ns )                    ; g2_x[0]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.655 ns               ;
+; N/A                                     ; 53.01 MHz ( period = 18.866 ns )                    ; g0_y[0]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.638 ns               ;
+; N/A                                     ; 53.01 MHz ( period = 18.863 ns )                    ; px[2]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.635 ns               ;
+; N/A                                     ; 53.05 MHz ( period = 18.850 ns )                    ; px[3]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.622 ns               ;
+; N/A                                     ; 53.35 MHz ( period = 18.745 ns )                    ; px[4]        ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.517 ns               ;
+; N/A                                     ; 53.36 MHz ( period = 18.740 ns )                    ; py[1]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.472 ns               ;
+; N/A                                     ; 53.37 MHz ( period = 18.737 ns )                    ; py[1]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.469 ns               ;
+; N/A                                     ; 53.49 MHz ( period = 18.696 ns )                    ; g0_y[2]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.468 ns               ;
+; N/A                                     ; 53.51 MHz ( period = 18.689 ns )                    ; g2_x[3]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.461 ns               ;
+; N/A                                     ; 53.70 MHz ( period = 18.623 ns )                    ; g1_x[1]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.395 ns               ;
+; N/A                                     ; 53.77 MHz ( period = 18.599 ns )                    ; g2_x[2]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.371 ns               ;
+; N/A                                     ; 53.91 MHz ( period = 18.548 ns )                    ; g1_x[2]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.320 ns               ;
+; N/A                                     ; 53.96 MHz ( period = 18.531 ns )                    ; px[1]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.263 ns               ;
+; N/A                                     ; 53.97 MHz ( period = 18.528 ns )                    ; px[1]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.260 ns               ;
+; N/A                                     ; 53.98 MHz ( period = 18.526 ns )                    ; py[3]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.258 ns               ;
+; N/A                                     ; 53.99 MHz ( period = 18.523 ns )                    ; py[3]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.255 ns               ;
+; N/A                                     ; 54.04 MHz ( period = 18.505 ns )                    ; py[1]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 18.237 ns               ;
+; N/A                                     ; 54.07 MHz ( period = 18.495 ns )                    ; g0_y[1]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.267 ns               ;
+; N/A                                     ; 54.08 MHz ( period = 18.492 ns )                    ; px[0]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.224 ns               ;
+; N/A                                     ; 54.09 MHz ( period = 18.489 ns )                    ; px[0]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.221 ns               ;
+; N/A                                     ; 54.14 MHz ( period = 18.472 ns )                    ; g1_x[3]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.244 ns               ;
+; N/A                                     ; 54.21 MHz ( period = 18.447 ns )                    ; py[2]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.179 ns               ;
+; N/A                                     ; 54.22 MHz ( period = 18.444 ns )                    ; py[2]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.176 ns               ;
+; N/A                                     ; 54.24 MHz ( period = 18.436 ns )                    ; g0_y[0]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.208 ns               ;
+; N/A                                     ; 54.41 MHz ( period = 18.379 ns )                    ; in_boss_room ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.118 ns               ;
+; N/A                                     ; 54.42 MHz ( period = 18.376 ns )                    ; in_boss_room ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.115 ns               ;
+; N/A                                     ; 54.47 MHz ( period = 18.358 ns )                    ; py[4]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.090 ns               ;
+; N/A                                     ; 54.48 MHz ( period = 18.355 ns )                    ; py[4]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.087 ns               ;
+; N/A                                     ; 54.55 MHz ( period = 18.333 ns )                    ; g1_x[4]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 18.105 ns               ;
+; N/A                                     ; 54.57 MHz ( period = 18.324 ns )                    ; px[3]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 18.056 ns               ;
+; N/A                                     ; 54.58 MHz ( period = 18.321 ns )                    ; px[3]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 18.053 ns               ;
+; N/A                                     ; 54.65 MHz ( period = 18.299 ns )                    ; py[1]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 18.031 ns               ;
+; N/A                                     ; 54.66 MHz ( period = 18.296 ns )                    ; px[1]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 18.028 ns               ;
+; N/A                                     ; 54.67 MHz ( period = 18.291 ns )                    ; py[3]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 18.023 ns               ;
+; N/A                                     ; 54.75 MHz ( period = 18.266 ns )                    ; g0_y[2]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.038 ns               ;
+; N/A                                     ; 54.77 MHz ( period = 18.259 ns )                    ; g2_x[3]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 18.031 ns               ;
+; N/A                                     ; 54.77 MHz ( period = 18.257 ns )                    ; px[0]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.989 ns               ;
+; N/A                                     ; 54.81 MHz ( period = 18.244 ns )                    ; py[0]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.976 ns               ;
+; N/A                                     ; 54.82 MHz ( period = 18.241 ns )                    ; py[0]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.973 ns               ;
+; N/A                                     ; 54.90 MHz ( period = 18.214 ns )                    ; g0_y[3]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 17.986 ns               ;
+; N/A                                     ; 54.91 MHz ( period = 18.212 ns )                    ; py[2]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.944 ns               ;
+; N/A                                     ; 54.95 MHz ( period = 18.199 ns )                    ; boss_hp[2]   ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.938 ns               ;
+; N/A                                     ; 54.96 MHz ( period = 18.196 ns )                    ; boss_hp[2]   ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.935 ns               ;
+; N/A                                     ; 55.06 MHz ( period = 18.161 ns )                    ; px[4]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.893 ns               ;
+; N/A                                     ; 55.07 MHz ( period = 18.158 ns )                    ; px[4]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.890 ns               ;
+; N/A                                     ; 55.08 MHz ( period = 18.156 ns )                    ; g2_x[4]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 17.928 ns               ;
+; N/A                                     ; 55.09 MHz ( period = 18.152 ns )                    ; px[2]        ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.884 ns               ;
+; N/A                                     ; 55.10 MHz ( period = 18.149 ns )                    ; px[2]        ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.881 ns               ;
+; N/A                                     ; 55.11 MHz ( period = 18.144 ns )                    ; in_boss_room ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.883 ns               ;
+; N/A                                     ; 55.18 MHz ( period = 18.123 ns )                    ; py[4]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.855 ns               ;
+; N/A                                     ; 55.28 MHz ( period = 18.090 ns )                    ; px[1]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.822 ns               ;
+; N/A                                     ; 55.28 MHz ( period = 18.089 ns )                    ; boss_hp[0]   ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.828 ns               ;
+; N/A                                     ; 55.28 MHz ( period = 18.089 ns )                    ; px[3]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.821 ns               ;
+; N/A                                     ; 55.29 MHz ( period = 18.086 ns )                    ; boss_hp[0]   ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.825 ns               ;
+; N/A                                     ; 55.29 MHz ( period = 18.085 ns )                    ; py[3]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.817 ns               ;
+; N/A                                     ; 55.32 MHz ( period = 18.076 ns )                    ; boss_y[2]    ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.815 ns               ;
+; N/A                                     ; 55.36 MHz ( period = 18.062 ns )                    ; px[0]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.794 ns               ;
+; N/A                                     ; 55.53 MHz ( period = 18.009 ns )                    ; py[0]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.741 ns               ;
+; N/A                                     ; 55.54 MHz ( period = 18.006 ns )                    ; py[2]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.738 ns               ;
+; N/A                                     ; 55.56 MHz ( period = 17.998 ns )                    ; py[1]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.730 ns               ;
+; N/A                                     ; 55.67 MHz ( period = 17.964 ns )                    ; boss_hp[2]   ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.703 ns               ;
+; N/A                                     ; 55.75 MHz ( period = 17.938 ns )                    ; in_boss_room ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.677 ns               ;
+; N/A                                     ; 55.78 MHz ( period = 17.926 ns )                    ; px[4]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.658 ns               ;
+; N/A                                     ; 55.81 MHz ( period = 17.917 ns )                    ; px[2]        ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.649 ns               ;
+; N/A                                     ; 55.81 MHz ( period = 17.917 ns )                    ; py[4]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.649 ns               ;
+; N/A                                     ; 55.86 MHz ( period = 17.903 ns )                    ; g1_x[4]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 17.675 ns               ;
+; N/A                                     ; 55.89 MHz ( period = 17.893 ns )                    ; py[1]        ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.625 ns               ;
+; N/A                                     ; 55.92 MHz ( period = 17.883 ns )                    ; boss_hp[1]   ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.622 ns               ;
+; N/A                                     ; 55.92 MHz ( period = 17.883 ns )                    ; px[3]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.615 ns               ;
+; N/A                                     ; 55.93 MHz ( period = 17.880 ns )                    ; boss_hp[1]   ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.619 ns               ;
+; N/A                                     ; 56.01 MHz ( period = 17.854 ns )                    ; boss_hp[0]   ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.593 ns               ;
+; N/A                                     ; 56.06 MHz ( period = 17.839 ns )                    ; btn_sync[1]  ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.571 ns               ;
+; N/A                                     ; 56.07 MHz ( period = 17.836 ns )                    ; btn_sync[1]  ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.568 ns               ;
+; N/A                                     ; 56.17 MHz ( period = 17.803 ns )                    ; py[0]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.535 ns               ;
+; N/A                                     ; 56.19 MHz ( period = 17.796 ns )                    ; py[1]        ; msg_code.MSG_GUARD_KO                ; clk        ; clk      ; None                        ; None                      ; 17.528 ns               ;
+; N/A                                     ; 56.20 MHz ( period = 17.794 ns )                    ; py[1]        ; msg_code.MSG_POTION                  ; clk        ; clk      ; None                        ; None                      ; 17.526 ns               ;
+; N/A                                     ; 56.21 MHz ( period = 17.789 ns )                    ; px[1]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.521 ns               ;
+; N/A                                     ; 56.22 MHz ( period = 17.788 ns )                    ; py[1]        ; msg_code.MSG_SECRET                  ; clk        ; clk      ; None                        ; None                      ; 17.520 ns               ;
+; N/A                                     ; 56.23 MHz ( period = 17.784 ns )                    ; g0_y[3]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 17.556 ns               ;
+; N/A                                     ; 56.23 MHz ( period = 17.784 ns )                    ; py[3]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.516 ns               ;
+; N/A                                     ; 56.23 MHz ( period = 17.783 ns )                    ; py[1]        ; msg_code.MSG_KEY                     ; clk        ; clk      ; None                        ; None                      ; 17.515 ns               ;
+; N/A                                     ; 56.26 MHz ( period = 17.775 ns )                    ; boss_y[2]    ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.514 ns               ;
+; N/A                                     ; 56.27 MHz ( period = 17.772 ns )                    ; px[2]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.504 ns               ;
+; N/A                                     ; 56.30 MHz ( period = 17.763 ns )                    ; py[1]        ; py[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.502 ns               ;
+; N/A                                     ; 56.30 MHz ( period = 17.763 ns )                    ; py[1]        ; py[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.502 ns               ;
+; N/A                                     ; 56.30 MHz ( period = 17.761 ns )                    ; px[0]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.493 ns               ;
+; N/A                                     ; 56.31 MHz ( period = 17.758 ns )                    ; boss_hp[2]   ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.497 ns               ;
+; N/A                                     ; 56.41 MHz ( period = 17.726 ns )                    ; g2_x[4]      ; lcd1602_ctrl:u_lcd|state.S_RST_PULSE ; clk        ; clk      ; None                        ; None                      ; 17.498 ns               ;
+; N/A                                     ; 56.41 MHz ( period = 17.726 ns )                    ; boss_y[2]    ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.465 ns               ;
+; N/A                                     ; 56.43 MHz ( period = 17.720 ns )                    ; px[4]        ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.452 ns               ;
+; N/A                                     ; 56.45 MHz ( period = 17.716 ns )                    ; py[1]        ; px[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.455 ns               ;
+; N/A                                     ; 56.45 MHz ( period = 17.716 ns )                    ; py[1]        ; py[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.455 ns               ;
+; N/A                                     ; 56.45 MHz ( period = 17.715 ns )                    ; boss_y[3]    ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.447 ns               ;
+; N/A                                     ; 56.46 MHz ( period = 17.712 ns )                    ; px[0]        ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.444 ns               ;
+; N/A                                     ; 56.47 MHz ( period = 17.709 ns )                    ; py[1]        ; px[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.448 ns               ;
+; N/A                                     ; 56.48 MHz ( period = 17.705 ns )                    ; py[2]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.437 ns               ;
+; N/A                                     ; 56.49 MHz ( period = 17.702 ns )                    ; boss_y[2]    ; player_hp[3]                         ; clk        ; clk      ; None                        ; None                      ; 17.441 ns               ;
+; N/A                                     ; 56.52 MHz ( period = 17.694 ns )                    ; py[1]        ; px[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.433 ns               ;
+; N/A                                     ; 56.54 MHz ( period = 17.688 ns )                    ; px[0]        ; player_hp[3]                         ; clk        ; clk      ; None                        ; None                      ; 17.420 ns               ;
+; N/A                                     ; 56.55 MHz ( period = 17.684 ns )                    ; px[1]        ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.416 ns               ;
+; N/A                                     ; 56.56 MHz ( period = 17.679 ns )                    ; py[3]        ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.411 ns               ;
+; N/A                                     ; 56.66 MHz ( period = 17.648 ns )                    ; boss_hp[1]   ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.387 ns               ;
+; N/A                                     ; 56.66 MHz ( period = 17.648 ns )                    ; boss_hp[0]   ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.387 ns               ;
+; N/A                                     ; 56.70 MHz ( period = 17.637 ns )                    ; in_boss_room ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.376 ns               ;
+; N/A                                     ; 56.77 MHz ( period = 17.616 ns )                    ; py[4]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.348 ns               ;
+; N/A                                     ; 56.81 MHz ( period = 17.604 ns )                    ; btn_sync[1]  ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.336 ns               ;
+; N/A                                     ; 56.82 MHz ( period = 17.600 ns )                    ; py[2]        ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.332 ns               ;
+; N/A                                     ; 56.86 MHz ( period = 17.587 ns )                    ; px[1]        ; msg_code.MSG_GUARD_KO                ; clk        ; clk      ; None                        ; None                      ; 17.319 ns               ;
+; N/A                                     ; 56.87 MHz ( period = 17.585 ns )                    ; px[1]        ; msg_code.MSG_POTION                  ; clk        ; clk      ; None                        ; None                      ; 17.317 ns               ;
+; N/A                                     ; 56.88 MHz ( period = 17.582 ns )                    ; py[3]        ; msg_code.MSG_GUARD_KO                ; clk        ; clk      ; None                        ; None                      ; 17.314 ns               ;
+; N/A                                     ; 56.88 MHz ( period = 17.582 ns )                    ; px[3]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.314 ns               ;
+; N/A                                     ; 56.88 MHz ( period = 17.580 ns )                    ; py[3]        ; msg_code.MSG_POTION                  ; clk        ; clk      ; None                        ; None                      ; 17.312 ns               ;
+; N/A                                     ; 56.89 MHz ( period = 17.579 ns )                    ; btn_sync[1]  ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.311 ns               ;
+; N/A                                     ; 56.89 MHz ( period = 17.579 ns )                    ; px[1]        ; msg_code.MSG_SECRET                  ; clk        ; clk      ; None                        ; None                      ; 17.311 ns               ;
+; N/A                                     ; 56.90 MHz ( period = 17.574 ns )                    ; px[1]        ; msg_code.MSG_KEY                     ; clk        ; clk      ; None                        ; None                      ; 17.306 ns               ;
+; N/A                                     ; 56.90 MHz ( period = 17.574 ns )                    ; py[3]        ; msg_code.MSG_SECRET                  ; clk        ; clk      ; None                        ; None                      ; 17.306 ns               ;
+; N/A                                     ; 56.92 MHz ( period = 17.569 ns )                    ; py[3]        ; msg_code.MSG_KEY                     ; clk        ; clk      ; None                        ; None                      ; 17.301 ns               ;
+; N/A                                     ; 56.93 MHz ( period = 17.566 ns )                    ; boss_y[2]    ; player_hp[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.305 ns               ;
+; N/A                                     ; 56.97 MHz ( period = 17.554 ns )                    ; px[1]        ; py[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.293 ns               ;
+; N/A                                     ; 56.97 MHz ( period = 17.554 ns )                    ; px[1]        ; py[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.293 ns               ;
+; N/A                                     ; 56.97 MHz ( period = 17.552 ns )                    ; px[0]        ; player_hp[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.284 ns               ;
+; N/A                                     ; 56.98 MHz ( period = 17.549 ns )                    ; py[3]        ; py[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.288 ns               ;
+; N/A                                     ; 56.98 MHz ( period = 17.549 ns )                    ; py[3]        ; py[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.288 ns               ;
+; N/A                                     ; 56.99 MHz ( period = 17.548 ns )                    ; px[0]        ; msg_code.MSG_GUARD_KO                ; clk        ; clk      ; None                        ; None                      ; 17.280 ns               ;
+; N/A                                     ; 56.99 MHz ( period = 17.546 ns )                    ; px[0]        ; msg_code.MSG_POTION                  ; clk        ; clk      ; None                        ; None                      ; 17.278 ns               ;
+; N/A                                     ; 57.01 MHz ( period = 17.540 ns )                    ; px[0]        ; msg_code.MSG_SECRET                  ; clk        ; clk      ; None                        ; None                      ; 17.272 ns               ;
+; N/A                                     ; 57.03 MHz ( period = 17.535 ns )                    ; px[0]        ; msg_code.MSG_KEY                     ; clk        ; clk      ; None                        ; None                      ; 17.267 ns               ;
+; N/A                                     ; 57.04 MHz ( period = 17.532 ns )                    ; in_boss_room ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.271 ns               ;
+; N/A                                     ; 57.04 MHz ( period = 17.531 ns )                    ; py[1]        ; player_hp[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.263 ns               ;
+; N/A                                     ; 57.08 MHz ( period = 17.519 ns )                    ; boss_y[2]    ; msg_code.MSG_NEED_KEY                ; clk        ; clk      ; None                        ; None                      ; 17.258 ns               ;
+; N/A                                     ; 57.08 MHz ( period = 17.518 ns )                    ; py[1]        ; msg_code.MSG_BOSS_DEAD               ; clk        ; clk      ; None                        ; None                      ; 17.250 ns               ;
+; N/A                                     ; 57.09 MHz ( period = 17.515 ns )                    ; px[0]        ; py[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.254 ns               ;
+; N/A                                     ; 57.09 MHz ( period = 17.515 ns )                    ; px[0]        ; py[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.254 ns               ;
+; N/A                                     ; 57.10 MHz ( period = 17.512 ns )                    ; g0_y[4]      ; lcd1602_ctrl:u_lcd|state.S_IDLE      ; clk        ; clk      ; None                        ; None                      ; 17.284 ns               ;
+; N/A                                     ; 57.11 MHz ( period = 17.511 ns )                    ; py[4]        ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.243 ns               ;
+; N/A                                     ; 57.12 MHz ( period = 17.507 ns )                    ; px[1]        ; px[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.246 ns               ;
+; N/A                                     ; 57.12 MHz ( period = 17.507 ns )                    ; px[1]        ; py[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.246 ns               ;
+; N/A                                     ; 57.13 MHz ( period = 17.505 ns )                    ; px[0]        ; msg_code.MSG_NEED_KEY                ; clk        ; clk      ; None                        ; None                      ; 17.237 ns               ;
+; N/A                                     ; 57.13 MHz ( period = 17.503 ns )                    ; py[2]        ; msg_code.MSG_GUARD_KO                ; clk        ; clk      ; None                        ; None                      ; 17.235 ns               ;
+; N/A                                     ; 57.14 MHz ( period = 17.502 ns )                    ; py[3]        ; px[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.241 ns               ;
+; N/A                                     ; 57.14 MHz ( period = 17.502 ns )                    ; py[3]        ; py[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.241 ns               ;
+; N/A                                     ; 57.14 MHz ( period = 17.502 ns )                    ; py[0]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.234 ns               ;
+; N/A                                     ; 57.14 MHz ( period = 17.501 ns )                    ; py[2]        ; msg_code.MSG_POTION                  ; clk        ; clk      ; None                        ; None                      ; 17.233 ns               ;
+; N/A                                     ; 57.14 MHz ( period = 17.500 ns )                    ; px[1]        ; px[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.239 ns               ;
+; N/A                                     ; 57.16 MHz ( period = 17.495 ns )                    ; py[3]        ; px[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.234 ns               ;
+; N/A                                     ; 57.16 MHz ( period = 17.495 ns )                    ; py[2]        ; msg_code.MSG_SECRET                  ; clk        ; clk      ; None                        ; None                      ; 17.227 ns               ;
+; N/A                                     ; 57.17 MHz ( period = 17.491 ns )                    ; boss_y[2]    ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.230 ns               ;
+; N/A                                     ; 57.17 MHz ( period = 17.491 ns )                    ; boss_y[2]    ; msg_timer[0]                         ; clk        ; clk      ; None                        ; None                      ; 17.230 ns               ;
+; N/A                                     ; 57.17 MHz ( period = 17.491 ns )                    ; boss_y[2]    ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.230 ns               ;
+; N/A                                     ; 57.18 MHz ( period = 17.490 ns )                    ; py[2]        ; msg_code.MSG_KEY                     ; clk        ; clk      ; None                        ; None                      ; 17.222 ns               ;
+; N/A                                     ; 57.18 MHz ( period = 17.488 ns )                    ; py[1]        ; msg_code.MSG_NEED_KEY                ; clk        ; clk      ; None                        ; None                      ; 17.220 ns               ;
+; N/A                                     ; 57.18 MHz ( period = 17.488 ns )                    ; py[1]        ; msg_code.MSG_DOOR                    ; clk        ; clk      ; None                        ; None                      ; 17.220 ns               ;
+; N/A                                     ; 57.19 MHz ( period = 17.485 ns )                    ; px[1]        ; px[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.224 ns               ;
+; N/A                                     ; 57.21 MHz ( period = 17.480 ns )                    ; py[3]        ; px[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.219 ns               ;
+; N/A                                     ; 57.21 MHz ( period = 17.478 ns )                    ; boss_y[2]    ; player_hp[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.217 ns               ;
+; N/A                                     ; 57.22 MHz ( period = 17.477 ns )                    ; px[3]        ; msg_code.MSG_SWORD                   ; clk        ; clk      ; None                        ; None                      ; 17.209 ns               ;
+; N/A                                     ; 57.24 MHz ( period = 17.471 ns )                    ; px[2]        ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.203 ns               ;
+; N/A                                     ; 57.24 MHz ( period = 17.470 ns )                    ; py[2]        ; py[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.209 ns               ;
+; N/A                                     ; 57.24 MHz ( period = 17.470 ns )                    ; py[2]        ; py[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.209 ns               ;
+; N/A                                     ; 57.25 MHz ( period = 17.468 ns )                    ; px[0]        ; px[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.207 ns               ;
+; N/A                                     ; 57.25 MHz ( period = 17.468 ns )                    ; px[0]        ; py[4]                                ; clk        ; clk      ; None                        ; None                      ; 17.207 ns               ;
+; N/A                                     ; 57.26 MHz ( period = 17.464 ns )                    ; py[1]        ; player_hp[3]                         ; clk        ; clk      ; None                        ; None                      ; 17.196 ns               ;
+; N/A                                     ; 57.26 MHz ( period = 17.464 ns )                    ; px[0]        ; player_hp[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.196 ns               ;
+; N/A                                     ; 57.27 MHz ( period = 17.461 ns )                    ; px[0]        ; px[2]                                ; clk        ; clk      ; None                        ; None                      ; 17.200 ns               ;
+; N/A                                     ; 57.27 MHz ( period = 17.461 ns )                    ; player_hp[3] ; msg_timer[2]                         ; clk        ; clk      ; None                        ; None                      ; 17.200 ns               ;
+; N/A                                     ; 57.28 MHz ( period = 17.458 ns )                    ; player_hp[3] ; msg_timer[1]                         ; clk        ; clk      ; None                        ; None                      ; 17.197 ns               ;
+; N/A                                     ; 57.28 MHz ( period = 17.457 ns )                    ; boss_hp[2]   ; msg_code.MSG_GAMEOVER                ; clk        ; clk      ; None                        ; None                      ; 17.196 ns               ;
+; N/A                                     ; 57.29 MHz ( period = 17.456 ns )                    ; py[1]        ; boss_phase[0]                        ; clk        ; clk      ; None                        ; None                      ; 17.188 ns               ;
+; N/A                                     ; 57.29 MHz ( period = 17.456 ns )                    ; py[1]        ; boss_phase[1]                        ; clk        ; clk      ; None                        ; None                      ; 17.188 ns               ;
+; N/A                                     ; 57.29 MHz ( period = 17.456 ns )                    ; py[1]        ; boss_phase[2]                        ; clk        ; clk      ; None                        ; None                      ; 17.188 ns               ;
+; N/A                                     ; 57.32 MHz ( period = 17.446 ns )                    ; px[0]        ; px[3]                                ; clk        ; clk      ; None                        ; None                      ; 17.185 ns               ;
+; N/A                                     ; 57.32 MHz ( period = 17.445 ns )                    ; boss_y[2]    ; msg_code.MSG_POTION                  ; clk        ; clk      ; None                        ; None                      ; 17.184 ns               ;
+; N/A                                     ; 57.33 MHz ( period = 17.442 ns )                    ; boss_hp[1]   ; msg_code.MSG_HIT                     ; clk        ; clk      ; None                        ; None                      ; 17.181 ns               ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;              ;                                      ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+--------------+--------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------+
+; tsu                                                                     ;
++-------+--------------+------------+------------+-------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From       ; To          ; To Clock ;
++-------+--------------+------------+------------+-------------+----------+
+; N/A   ; None         ; 6.506 ns   ; btn_right  ; btn_sync[0] ; clk      ;
+; N/A   ; None         ; 6.348 ns   ; btn_left   ; btn_sync[1] ; clk      ;
+; N/A   ; None         ; 6.303 ns   ; btn_up     ; btn_sync[3] ; clk      ;
+; N/A   ; None         ; 6.182 ns   ; btn_down   ; btn_sync[2] ; clk      ;
+; N/A   ; None         ; 4.948 ns   ; btn_action ; btn_sync[4] ; clk      ;
++-------+--------------+------------+------------+-------------+----------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; tco                                                                                                                                                  ;
++-----------------------------------------+-----------------------------------------------------+------------+--------------+-------------+------------+
+; Slack                                   ; Required tco                                        ; Actual tco ; From         ; To          ; From Clock ;
++-----------------------------------------+-----------------------------------------------------+------------+--------------+-------------+------------+
+; N/A                                     ; None                                                ; 45.675 ns  ; px[3]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 45.353 ns  ; px[3]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 44.475 ns  ; px[4]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 44.153 ns  ; px[4]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 43.647 ns  ; px[3]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 43.629 ns  ; px[0]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 43.302 ns  ; px[3]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 43.293 ns  ; px[3]        ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 43.223 ns  ; px[3]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 43.183 ns  ; in_boss_room ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 42.861 ns  ; in_boss_room ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 42.806 ns  ; px[1]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 42.573 ns  ; px[3]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 42.407 ns  ; px[1]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 42.348 ns  ; px[4]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 42.299 ns  ; px[0]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 42.232 ns  ; px[0]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 42.226 ns  ; px[2]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 42.214 ns  ; in_boss_room ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 41.994 ns  ; px[4]        ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 41.924 ns  ; px[4]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 41.878 ns  ; px[0]        ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 41.838 ns  ; px[4]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 41.808 ns  ; px[0]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 41.682 ns  ; px[2]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 41.568 ns  ; py[0]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 41.558 ns  ; px[3]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 41.373 ns  ; px[4]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 41.213 ns  ; in_boss_room ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 41.139 ns  ; py[4]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 40.997 ns  ; px[3]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 40.865 ns  ; px[0]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 40.859 ns  ; px[2]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 40.859 ns  ; in_boss_room ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 40.808 ns  ; px[3]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 40.789 ns  ; in_boss_room ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 40.764 ns  ; px[2]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 40.748 ns  ; px[1]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 40.634 ns  ; py[3]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 40.487 ns  ; py[2]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 40.368 ns  ; cnt[2]       ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 40.259 ns  ; px[4]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 40.213 ns  ; py[1]        ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 40.143 ns  ; px[0]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 40.141 ns  ; px[3]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 40.081 ns  ; in_boss_room ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 40.071 ns  ; cnt[1]       ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 39.862 ns  ; py[0]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 39.809 ns  ; px[3]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 39.797 ns  ; px[4]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 39.744 ns  ; py[0]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 39.704 ns  ; px[1]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 39.608 ns  ; px[4]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 39.433 ns  ; py[4]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 39.396 ns  ; px[3]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 39.315 ns  ; py[4]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 39.273 ns  ; px[0]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 39.197 ns  ; px[0]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 39.182 ns  ; px[2]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 39.140 ns  ; px[2]        ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 39.124 ns  ; in_boss_room ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 39.085 ns  ; px[0]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 39.071 ns  ; cnt[0]       ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 39.070 ns  ; py[0]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 39.005 ns  ; px[1]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 38.952 ns  ; px[3]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 38.928 ns  ; py[3]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 38.842 ns  ; px[4]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 38.824 ns  ; px[2]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 38.812 ns  ; in_boss_room ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 38.810 ns  ; py[3]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 38.781 ns  ; py[2]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 38.726 ns  ; px[0]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 38.709 ns  ; py[0]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 38.663 ns  ; py[2]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 38.662 ns  ; cnt[2]       ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 38.642 ns  ; py[0]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 38.641 ns  ; py[4]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 38.628 ns  ; cnt[3]       ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 38.580 ns  ; px[2]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 38.544 ns  ; cnt[2]       ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 38.520 ns  ; px[1]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 38.510 ns  ; px[4]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 38.507 ns  ; py[1]        ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 38.505 ns  ; in_boss_room ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 38.493 ns  ; py[0]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 38.422 ns  ; py[0]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 38.399 ns  ; px[3]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 38.394 ns  ; px[0]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 38.389 ns  ; py[1]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 38.365 ns  ; cnt[1]       ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 38.280 ns  ; py[4]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 38.247 ns  ; cnt[1]       ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 38.213 ns  ; py[4]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 38.193 ns  ; py[0]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 38.170 ns  ; py[0]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 38.136 ns  ; py[3]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 38.110 ns  ; px[1]        ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 38.097 ns  ; px[4]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 38.064 ns  ; py[4]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 37.993 ns  ; py[4]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 37.989 ns  ; py[2]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 37.981 ns  ; px[0]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 37.870 ns  ; cnt[2]       ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 37.775 ns  ; px[2]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 37.775 ns  ; py[3]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 37.764 ns  ; py[4]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 37.741 ns  ; py[4]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 37.715 ns  ; py[1]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 37.708 ns  ; py[3]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 37.707 ns  ; in_boss_room ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 37.683 ns  ; py[0]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 37.653 ns  ; px[4]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 37.628 ns  ; py[2]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 37.573 ns  ; cnt[1]       ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 37.561 ns  ; py[2]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 37.559 ns  ; py[3]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 37.557 ns  ; px[1]        ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 37.537 ns  ; px[0]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 37.520 ns  ; px[1]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 37.509 ns  ; cnt[2]       ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 37.488 ns  ; py[3]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 37.442 ns  ; cnt[2]       ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 37.427 ns  ; py[0]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 37.412 ns  ; py[2]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 37.407 ns  ; px[2]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 37.405 ns  ; px[2]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 37.375 ns  ; in_boss_room ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 37.365 ns  ; cnt[0]       ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 37.354 ns  ; py[1]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 37.341 ns  ; py[2]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 37.293 ns  ; cnt[2]       ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 37.287 ns  ; py[1]        ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 37.259 ns  ; py[3]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 37.254 ns  ; py[4]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 37.247 ns  ; cnt[0]       ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 37.236 ns  ; py[3]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 37.222 ns  ; cnt[2]       ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 37.212 ns  ; cnt[1]       ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 37.179 ns  ; px[3]        ; mat_col[12] ; clk        ;
+; N/A                                     ; None                                                ; 37.145 ns  ; cnt[1]       ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 37.138 ns  ; py[1]        ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 37.112 ns  ; py[2]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 37.107 ns  ; px[1]        ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 37.100 ns  ; px[4]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 37.099 ns  ; py[0]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 37.089 ns  ; py[2]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 37.067 ns  ; py[1]        ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 37.000 ns  ; px[2]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 36.998 ns  ; py[4]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 36.996 ns  ; cnt[1]       ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 36.993 ns  ; cnt[2]       ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 36.984 ns  ; px[0]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 36.970 ns  ; cnt[2]       ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 36.962 ns  ; in_boss_room ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 36.925 ns  ; cnt[1]       ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 36.922 ns  ; cnt[3]       ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 36.904 ns  ; px[1]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 36.859 ns  ; py[0]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 36.838 ns  ; py[1]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 36.815 ns  ; py[1]        ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 36.804 ns  ; cnt[3]       ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 36.749 ns  ; py[3]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 36.711 ns  ; in_boss_room ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 36.696 ns  ; cnt[1]       ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 36.673 ns  ; cnt[1]       ; mat_col[8]  ; clk        ;
+; N/A                                     ; None                                                ; 36.670 ns  ; py[4]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 36.602 ns  ; py[2]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 36.573 ns  ; cnt[0]       ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 36.514 ns  ; py[0]        ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 36.493 ns  ; py[3]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 36.483 ns  ; cnt[2]       ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 36.439 ns  ; boss_x[3]    ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 36.430 ns  ; py[4]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 36.392 ns  ; px[1]        ; mat_col[10] ; clk        ;
+; N/A                                     ; None                                                ; 36.346 ns  ; py[2]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 36.328 ns  ; py[1]        ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 36.314 ns  ; boss_x[1]    ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 36.227 ns  ; cnt[2]       ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 36.212 ns  ; cnt[0]       ; mat_col[0]  ; clk        ;
+; N/A                                     ; None                                                ; 36.186 ns  ; cnt[1]       ; mat_col[13] ; clk        ;
+; N/A                                     ; None                                                ; 36.165 ns  ; py[3]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 36.145 ns  ; cnt[0]       ; mat_col[7]  ; clk        ;
+; N/A                                     ; None                                                ; 36.130 ns  ; cnt[3]       ; mat_col[9]  ; clk        ;
+; N/A                                     ; None                                                ; 36.117 ns  ; boss_x[0]    ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 36.110 ns  ; px[1]        ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 36.102 ns  ; boss_x[2]    ; mat_col[15] ; clk        ;
+; N/A                                     ; None                                                ; 36.096 ns  ; boss_y[3]    ; mat_col[14] ; clk        ;
+; N/A                                     ; None                                                ; 36.085 ns  ; py[4]        ; mat_col[5]  ; clk        ;
+; N/A                                     ; None                                                ; 36.072 ns  ; py[1]        ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 36.059 ns  ; in_boss_room ; mat_col[4]  ; clk        ;
+; N/A                                     ; None                                                ; 36.018 ns  ; py[2]        ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 35.996 ns  ; cnt[0]       ; mat_col[6]  ; clk        ;
+; N/A                                     ; None                                                ; 35.946 ns  ; boss_x[2]    ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 35.930 ns  ; cnt[1]       ; mat_col[3]  ; clk        ;
+; N/A                                     ; None                                                ; 35.925 ns  ; cnt[0]       ; mat_col[11] ; clk        ;
+; N/A                                     ; None                                                ; 35.925 ns  ; py[3]        ; mat_col[1]  ; clk        ;
+; N/A                                     ; None                                                ; 35.899 ns  ; cnt[2]       ; mat_col[2]  ; clk        ;
+; N/A                                     ; None                                                ; 35.880 ns  ; px[4]        ; mat_col[12] ; clk        ;
+; N/A                                     ; None                                                ; 35.801 ns  ; py[0]        ; mat_col[12] ; clk        ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;            ;              ;             ;            ;
++-----------------------------------------+-----------------------------------------------------+------------+--------------+-------------+------------+
+
+
++------------------------------------------------------------------------+
+; tpd                                                                    ;
++-------+-------------------+-----------------+------------+-------------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From       ; To          ;
++-------+-------------------+-----------------+------------+-------------+
+; N/A   ; None              ; 16.339 ns       ; sw_row_inv ; mat_row[8]  ;
+; N/A   ; None              ; 15.898 ns       ; sw_row_inv ; mat_row[0]  ;
+; N/A   ; None              ; 14.738 ns       ; sw_row_inv ; mat_row[11] ;
+; N/A   ; None              ; 14.736 ns       ; sw_row_inv ; mat_row[9]  ;
+; N/A   ; None              ; 14.717 ns       ; sw_row_inv ; mat_row[1]  ;
+; N/A   ; None              ; 14.281 ns       ; sw_row_inv ; mat_row[3]  ;
+; N/A   ; None              ; 14.236 ns       ; sw_row_inv ; mat_row[10] ;
+; N/A   ; None              ; 14.230 ns       ; sw_row_inv ; mat_row[2]  ;
+; N/A   ; None              ; 14.006 ns       ; sw_row_inv ; mat_row[15] ;
+; N/A   ; None              ; 13.798 ns       ; sw_row_inv ; mat_row[13] ;
+; N/A   ; None              ; 13.789 ns       ; sw_row_inv ; mat_row[14] ;
+; N/A   ; None              ; 13.787 ns       ; sw_row_inv ; mat_row[12] ;
+; N/A   ; None              ; 13.787 ns       ; sw_row_inv ; mat_row[4]  ;
+; N/A   ; None              ; 13.572 ns       ; sw_row_inv ; mat_row[7]  ;
+; N/A   ; None              ; 13.349 ns       ; sw_row_inv ; mat_row[6]  ;
+; N/A   ; None              ; 13.345 ns       ; sw_row_inv ; mat_row[5]  ;
++-------+-------------------+-----------------+------------+-------------+
+
+
++-------------------------------------------------------------------------------+
+; th                                                                            ;
++---------------+-------------+-----------+------------+-------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From       ; To          ; To Clock ;
++---------------+-------------+-----------+------------+-------------+----------+
+; N/A           ; None        ; -4.896 ns ; btn_action ; btn_sync[4] ; clk      ;
+; N/A           ; None        ; -6.130 ns ; btn_down   ; btn_sync[2] ; clk      ;
+; N/A           ; None        ; -6.251 ns ; btn_up     ; btn_sync[3] ; clk      ;
+; N/A           ; None        ; -6.296 ns ; btn_left   ; btn_sync[1] ; clk      ;
+; N/A           ; None        ; -6.454 ns ; btn_right  ; btn_sync[0] ; clk      ;
++---------------+-------------+-----------+------------+-------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 9.0 Build 132 02/25/2009 SJ Web Edition
+    Info: Processing started: Wed Dec 02 17:31:14 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off maze -c maze --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "clk" is an undefined clock
+Info: Clock "clk" has Internal fmax of 49.92 MHz between source register "px[0]" and destination register "lcd1602_ctrl:u_lcd|state.S_IDLE" (period= 20.032 ns)
+    Info: + Longest register to register delay is 19.804 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X22_Y5_N7; Fanout = 92; REG Node = 'px[0]'
+        Info: 2: + IC(1.294 ns) + CELL(0.575 ns) = 1.869 ns; Loc. = LC_X20_Y5_N5; Fanout = 2; COMB Node = 'Add8~21COUT1_28'
+        Info: 3: + IC(0.000 ns) + CELL(0.608 ns) = 2.477 ns; Loc. = LC_X20_Y5_N6; Fanout = 1; COMB Node = 'Add8~16'
+        Info: 4: + IC(1.163 ns) + CELL(0.114 ns) = 3.754 ns; Loc. = LC_X22_Y5_N8; Fanout = 3; COMB Node = 'Add7~20'
+        Info: 5: + IC(1.204 ns) + CELL(0.423 ns) = 5.381 ns; Loc. = LC_X21_Y6_N2; Fanout = 2; COMB Node = 'Add16~22'
+        Info: 6: + IC(0.000 ns) + CELL(0.078 ns) = 5.459 ns; Loc. = LC_X21_Y6_N3; Fanout = 2; COMB Node = 'Add16~24'
+        Info: 7: + IC(0.000 ns) + CELL(0.178 ns) = 5.637 ns; Loc. = LC_X21_Y6_N4; Fanout = 2; COMB Node = 'Add16~16'
+        Info: 8: + IC(0.000 ns) + CELL(0.621 ns) = 6.258 ns; Loc. = LC_X21_Y6_N5; Fanout = 1; COMB Node = 'Add16~17'
+        Info: 9: + IC(0.414 ns) + CELL(0.442 ns) = 7.114 ns; Loc. = LC_X21_Y6_N8; Fanout = 1; COMB Node = 'g1_near~0'
+        Info: 10: + IC(0.688 ns) + CELL(0.114 ns) = 7.916 ns; Loc. = LC_X21_Y6_N7; Fanout = 6; COMB Node = 'g1_near~1'
+        Info: 11: + IC(1.599 ns) + CELL(0.114 ns) = 9.629 ns; Loc. = LC_X24_Y8_N0; Fanout = 29; COMB Node = 'near_guard~0'
+        Info: 12: + IC(0.431 ns) + CELL(0.114 ns) = 10.174 ns; Loc. = LC_X24_Y8_N9; Fanout = 9; COMB Node = 'lcd_line2[52]~955'
+        Info: 13: + IC(2.776 ns) + CELL(0.292 ns) = 13.242 ns; Loc. = LC_X23_Y14_N5; Fanout = 2; COMB Node = 'lcd_line2[115]~1108'
+        Info: 14: + IC(0.424 ns) + CELL(0.114 ns) = 13.780 ns; Loc. = LC_X23_Y14_N4; Fanout = 1; COMB Node = 'lcd_line2[115]~1109'
+        Info: 15: + IC(0.408 ns) + CELL(0.442 ns) = 14.630 ns; Loc. = LC_X23_Y14_N7; Fanout = 1; COMB Node = 'lcd1602_ctrl:u_lcd|always0~41'
+        Info: 16: + IC(0.443 ns) + CELL(0.292 ns) = 15.365 ns; Loc. = LC_X23_Y14_N9; Fanout = 1; COMB Node = 'lcd1602_ctrl:u_lcd|always0~43'
+        Info: 17: + IC(1.236 ns) + CELL(0.442 ns) = 17.043 ns; Loc. = LC_X23_Y11_N2; Fanout = 1; COMB Node = 'lcd1602_ctrl:u_lcd|always0~44'
+        Info: 18: + IC(1.250 ns) + CELL(0.590 ns) = 18.883 ns; Loc. = LC_X22_Y10_N2; Fanout = 2; COMB Node = 'lcd1602_ctrl:u_lcd|always0~83'
+        Info: 19: + IC(0.443 ns) + CELL(0.478 ns) = 19.804 ns; Loc. = LC_X22_Y10_N8; Fanout = 4; REG Node = 'lcd1602_ctrl:u_lcd|state.S_IDLE'
+        Info: Total cell delay = 6.031 ns ( 30.45 % )
+        Info: Total interconnect delay = 13.773 ns ( 69.55 % )
+    Info: - Smallest clock skew is 0.033 ns
+        Info: + Shortest clock path from clock "clk" to destination register is 2.942 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_28; Fanout = 326; CLK Node = 'clk'
+            Info: 2: + IC(0.762 ns) + CELL(0.711 ns) = 2.942 ns; Loc. = LC_X22_Y10_N8; Fanout = 4; REG Node = 'lcd1602_ctrl:u_lcd|state.S_IDLE'
+            Info: Total cell delay = 2.180 ns ( 74.10 % )
+            Info: Total interconnect delay = 0.762 ns ( 25.90 % )
+        Info: - Longest clock path from clock "clk" to source register is 2.909 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_28; Fanout = 326; CLK Node = 'clk'
+            Info: 2: + IC(0.729 ns) + CELL(0.711 ns) = 2.909 ns; Loc. = LC_X22_Y5_N7; Fanout = 92; REG Node = 'px[0]'
+            Info: Total cell delay = 2.180 ns ( 74.94 % )
+            Info: Total interconnect delay = 0.729 ns ( 25.06 % )
+    Info: + Micro clock to output delay of source is 0.224 ns
+    Info: + Micro setup delay of destination is 0.037 ns
+Info: tsu for register "btn_sync[0]" (data pin = "btn_right", clock pin = "clk") is 6.506 ns
+    Info: + Longest pin to register delay is 9.378 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.475 ns) = 1.475 ns; Loc. = PIN_223; Fanout = 1; PIN Node = 'btn_right'
+        Info: 2: + IC(7.788 ns) + CELL(0.115 ns) = 9.378 ns; Loc. = LC_X19_Y5_N1; Fanout = 3; REG Node = 'btn_sync[0]'
+        Info: Total cell delay = 1.590 ns ( 16.95 % )
+        Info: Total interconnect delay = 7.788 ns ( 83.05 % )
+    Info: + Micro setup delay of destination is 0.037 ns
+    Info: - Shortest clock path from clock "clk" to destination register is 2.909 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_28; Fanout = 326; CLK Node = 'clk'
+        Info: 2: + IC(0.729 ns) + CELL(0.711 ns) = 2.909 ns; Loc. = LC_X19_Y5_N1; Fanout = 3; REG Node = 'btn_sync[0]'
+        Info: Total cell delay = 2.180 ns ( 74.94 % )
+        Info: Total interconnect delay = 0.729 ns ( 25.06 % )
+Info: tco from clock "clk" to destination pin "mat_col[3]" through register "px[3]" is 45.675 ns
+    Info: + Longest clock path from clock "clk" to source register is 2.909 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_28; Fanout = 326; CLK Node = 'clk'
+        Info: 2: + IC(0.729 ns) + CELL(0.711 ns) = 2.909 ns; Loc. = LC_X23_Y5_N4; Fanout = 127; REG Node = 'px[3]'
+        Info: Total cell delay = 2.180 ns ( 74.94 % )
+        Info: Total interconnect delay = 0.729 ns ( 25.06 % )
+    Info: + Micro clock to output delay of source is 0.224 ns
+    Info: + Longest register to pin delay is 42.542 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X23_Y5_N4; Fanout = 127; REG Node = 'px[3]'
+        Info: 2: + IC(5.490 ns) + CELL(0.292 ns) = 5.782 ns; Loc. = LC_X10_Y14_N3; Fanout = 30; COMB Node = 'cam_x[4]~13'
+        Info: 3: + IC(2.168 ns) + CELL(0.114 ns) = 8.064 ns; Loc. = LC_X7_Y7_N2; Fanout = 23; COMB Node = 'Add79~0'
+        Info: 4: + IC(3.616 ns) + CELL(0.292 ns) = 11.972 ns; Loc. = LC_X27_Y9_N4; Fanout = 68; COMB Node = 'Add79~3'
+        Info: 5: + IC(5.390 ns) + CELL(0.114 ns) = 17.476 ns; Loc. = LC_X6_Y7_N4; Fanout = 7; COMB Node = 'LessThan93~1'
+        Info: 6: + IC(3.531 ns) + CELL(0.590 ns) = 21.597 ns; Loc. = LC_X16_Y17_N8; Fanout = 4; COMB Node = 'LessThan93~2'
+        Info: 7: + IC(2.260 ns) + CELL(0.292 ns) = 24.149 ns; Loc. = LC_X6_Y18_N8; Fanout = 12; COMB Node = 'mat_col~788'
+        Info: 8: + IC(2.401 ns) + CELL(0.590 ns) = 27.140 ns; Loc. = LC_X15_Y19_N0; Fanout = 1; COMB Node = 'LessThan95~12'
+        Info: 9: + IC(0.408 ns) + CELL(0.442 ns) = 27.990 ns; Loc. = LC_X15_Y19_N9; Fanout = 1; COMB Node = 'LessThan95~13'
+        Info: 10: + IC(0.692 ns) + CELL(0.114 ns) = 28.796 ns; Loc. = LC_X14_Y19_N0; Fanout = 1; COMB Node = 'LessThan95~14'
+        Info: 11: + IC(0.410 ns) + CELL(0.442 ns) = 29.648 ns; Loc. = LC_X14_Y19_N5; Fanout = 1; COMB Node = 'LessThan95~15'
+        Info: 12: + IC(0.409 ns) + CELL(0.442 ns) = 30.499 ns; Loc. = LC_X14_Y19_N2; Fanout = 4; COMB Node = 'LessThan95~16'
+        Info: 13: + IC(0.801 ns) + CELL(0.114 ns) = 31.414 ns; Loc. = LC_X15_Y19_N6; Fanout = 1; COMB Node = 'max_d~110'
+        Info: 14: + IC(0.428 ns) + CELL(0.590 ns) = 32.432 ns; Loc. = LC_X15_Y19_N5; Fanout = 1; COMB Node = 'max_d~111'
+        Info: 15: + IC(0.407 ns) + CELL(0.442 ns) = 33.281 ns; Loc. = LC_X15_Y19_N8; Fanout = 1; COMB Node = 'mat_col~1135'
+        Info: 16: + IC(0.456 ns) + CELL(0.292 ns) = 34.029 ns; Loc. = LC_X15_Y19_N3; Fanout = 1; COMB Node = 'mat_col~795'
+        Info: 17: + IC(1.968 ns) + CELL(0.114 ns) = 36.111 ns; Loc. = LC_X13_Y12_N4; Fanout = 1; COMB Node = 'mat_col~818'
+        Info: 18: + IC(1.221 ns) + CELL(0.114 ns) = 37.446 ns; Loc. = LC_X13_Y10_N4; Fanout = 1; COMB Node = 'mat_col~823'
+        Info: 19: + IC(2.972 ns) + CELL(2.124 ns) = 42.542 ns; Loc. = PIN_12; Fanout = 0; PIN Node = 'mat_col[3]'
+        Info: Total cell delay = 7.514 ns ( 17.66 % )
+        Info: Total interconnect delay = 35.028 ns ( 82.34 % )
+Info: Longest tpd from source pin "sw_row_inv" to destination pin "mat_row[8]" is 16.339 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_134; Fanout = 16; PIN Node = 'sw_row_inv'
+    Info: 2: + IC(10.012 ns) + CELL(0.114 ns) = 11.595 ns; Loc. = LC_X2_Y13_N1; Fanout = 1; COMB Node = 'mat_row~24'
+    Info: 3: + IC(2.620 ns) + CELL(2.124 ns) = 16.339 ns; Loc. = PIN_53; Fanout = 0; PIN Node = 'mat_row[8]'
+    Info: Total cell delay = 3.707 ns ( 22.69 % )
+    Info: Total interconnect delay = 12.632 ns ( 77.31 % )
+Info: th for register "btn_sync[4]" (data pin = "btn_action", clock pin = "clk") is -4.896 ns
+    Info: + Longest clock path from clock "clk" to destination register is 2.925 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_28; Fanout = 326; CLK Node = 'clk'
+        Info: 2: + IC(0.745 ns) + CELL(0.711 ns) = 2.925 ns; Loc. = LC_X13_Y10_N5; Fanout = 3; REG Node = 'btn_sync[4]'
+        Info: Total cell delay = 2.180 ns ( 74.53 % )
+        Info: Total interconnect delay = 0.745 ns ( 25.47 % )
+    Info: + Micro hold delay of destination is 0.015 ns
+    Info: - Shortest pin to register delay is 7.836 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.475 ns) = 1.475 ns; Loc. = PIN_222; Fanout = 1; PIN Node = 'btn_action'
+        Info: 2: + IC(6.246 ns) + CELL(0.115 ns) = 7.836 ns; Loc. = LC_X13_Y10_N5; Fanout = 3; REG Node = 'btn_sync[4]'
+        Info: Total cell delay = 1.590 ns ( 20.29 % )
+        Info: Total interconnect delay = 6.246 ns ( 79.71 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 139 megabytes
+    Info: Processing ended: Wed Dec 02 17:31:17 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:01
+
+
