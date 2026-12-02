@@ -1,7 +1,7 @@
 module maze_32x32_top #(
-    // Default SIM_SHIFT=8 scales dividers for VeriInstrument's USB virtual clock (~tens of kHz).
+    // Default SIM_SHIFT=14 scales dividers for VeriInstrument's USB virtual clock (~hundreds of Hz).
     // Override with -GSIM_SHIFT=0 only when clocked by a true 12 MHz onboard crystal.
-    parameter integer SIM_SHIFT = 8
+    parameter integer SIM_SHIFT = 14
 )(
     input  wire        clk,        // PIN_28 (clock from VeriInstrument)
     input  wire        rst_n,      // PIN_132 (Onboard BT0, Active-Low)
@@ -858,13 +858,11 @@ module lcd1602_ctrl (
     localparam [2:0]
         S_RST_PULSE = 3'd0,
         S_SETUP     = 3'd1,
-        S_PULSE     = 3'd2,
-        S_FALL      = 3'd3,
-        S_IDLE      = 3'd4;
+        S_FALL      = 3'd2,
+        S_IDLE      = 3'd3;
 
     reg [2:0]   state;
     reg [4:0]   char_idx;
-    reg [1:0]   wait_cnt;
     reg [127:0] latched_l1;
     reg [127:0] latched_l2;
 
@@ -880,7 +878,6 @@ module lcd1602_ctrl (
         if (!rst_n) begin
             state      <= S_RST_PULSE;
             char_idx   <= 5'd0;
-            wait_cnt   <= 2'd0;
             lcd_rst    <= 1'b1;
             lcd_rs     <= 1'b0;
             lcd_e      <= 1'b0;
@@ -904,15 +901,7 @@ module lcd1602_ctrl (
                     lcd_rs   <= 1'b1;
                     lcd_e    <= 1'b1;
                     lcd_db   <= lcdm_code;
-                    wait_cnt <= 2'd1;
-                    state    <= S_PULSE;
-                end
-
-                S_PULSE: begin
-                    if (wait_cnt > 2'd0)
-                        wait_cnt <= wait_cnt - 2'd1;
-                    else
-                        state <= S_FALL;
+                    state    <= S_FALL;
                 end
 
                 S_FALL: begin
