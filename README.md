@@ -1,63 +1,50 @@
-# 32x32 捲動視窗迷宮遊戲 FPGA 硬體專案（Verilator + SDL2 模擬）
+# 32x32 迷宮＋16x16 Boss 房 FPGA 硬體專案（Verilator + SDL2 模擬）
 
-本專案實作 32x32 捲動視窗迷宮遊戲之 Verilog HDL 設計（目標晶片 Altera Cyclone `EP1C6Q240C8N` 與北瀚科技 SMIMS VeriLite 開發板），並提供可在 macOS 上直接執行的 Verilator + SDL2 即時互動模擬器與自動化測試平台。
+本專案於 Altera Cyclone `EP1C6Q240C8N` / SMIMS VeriLite 平台上實作 32x32 捲動視窗迷宮與獨立 16x16 Boss 房，整合 4x4 密室、加速巡邏守衛、同心圓震盪波 Boss、8-bit 16x2 字元 LCD 附近偵測顯示以及 1 顆靜態七段顯示器（顯示 Boss 血量）。
 
 ## 專案結構
 
-- `rtl/maze_32x32_top.v`：Verilog-2001 頂層模組，完整支援 Quartus II 13.0sp1 合成與 Verilator 模擬。
-- `quartus/maze_32x32_top.qsf`：Quartus II 腳位限制與未用腳位三態保護設定。
-- `sim/sim_sdl.cpp`：Verilator + SDL2 互動式模擬器（模擬 VeriInstrument 16x16 點陣 LED、兩顆七段顯示器、D0/D1 指示燈、虛擬方向鍵、BT0 重置、SW0 極性開關與可切換的 32x32 除錯小地圖）。
-- `sim/tb_maze.cpp`：自動化 C++ 測試程式，驗證系統功能並產生 VCD 波形檔 `build/maze_test.vcd`。
-- `Makefile`：編譯、執行模擬器、跑測試與語法檢查腳本。
+- `rtl/maze_32x32_top.v`：Verilog-2001 頂層模組，包含 32x32 主迷宮 ROM、4x4 密室（內為 2x2 空間）、靠近加速守衛、獨立 16x16 Boss 房、十字與同心圓雙模式攻擊與 `seg_boss` 七段解碼。
+- `rtl/lcd1602_ctrl.v`：標準 HD44780 8-bit 16x2 字元 LCD 控制 FSM。
+- `quartus/maze_32x32_top.qsf`：Quartus II 13.0sp1 腳位限制檔（共使用 50 / 54 支 VeriInstrument 輸出腳；`btn_action` 暫填 `PIN_222`，`seg_boss[3:0]` 待對照 SMIMS 手冊填入 `output49`～`output52` 腳位）。
+- `sim/sim_sdl.cpp`：Verilator + SDL2 互動模擬器，繪製 16x16 點陣 LED、8-bit 16x2 綠底字元 LCD、Boss 血量七段顯示器與雙模式除錯小地圖（主迷宮 32x32 / Boss 房 16x16）。
+- `sim/tb_maze.cpp`：自動化 C++ 測試程式，驗證所有機關、LCD 附近雷達與七段顯示器並產生 `build/maze_test.vcd`。
 
-## 設計調整說明
+## 遊戲與硬體設計特色
 
-1. **迷宮通路修正**：原設計文件的 32x32 迷宮從起點 `(1, 1)` 出發在第 5～6 列即被牆壁封死（僅可到達 16 格），無法抵達終點 `(30, 30)`。本專案在不破壞整體迷宮結構的前提下，於 11 處牆壁打通單格通道（座標 `(4,5)`, `(8,5)`, `(10,5)`, `(15,10)`, `(15,12)`, `(20,16)`, `(22,18)`, `(22,20)`, `(24,24)`, `(27,26)`, `(27,28)`），使起點至終點最短路徑為 **90 步**，恰好符合兩位數 BCD 七段顯示器（`00`～`99`）的上限。
-2. **模擬時間縮放參數 `SIM_SHIFT`**：
-   - 預設值 `SIM_SHIFT = 0`，所有計數器與除頻邏輯維持原始 12 MHz 硬體規格，直接用於 Quartus II 合成不需任何修改。
-   - SDL2 互動模擬器使用 `SIM_SHIFT = 8`（等效 46.875 kHz 時脈），於 60 FPS 下維持與實機一致的閃爍體感與 20ms 除彈跳手感。
-   - 自動化測試使用 `SIM_SHIFT = 12` 以加速驗證。
+1. **32x32 密集薄牆主迷宮與 4x4 密室**
+   - 採單格牆厚與單格寬走道的迷宮配置，兩處 4x4 密室（內部 2x2 空間）分別藏於走道旁（開口不向上）：
+     - 密室一（入口 `(8, 7)`，向右開口）：內有 **聖劍** `(6, 8)`，攻擊力提升為 2。
+     - 密室二（入口 `(7, 20)`，向下開口）：內有 **血包** `(8, 18)`，固定回復 +2 HP（滿血 3 HP 拾取後可突破至 5 HP）。
+   - 微閃牆壁為可敲破密室入口，面朝牆壁按 `btn_action`（空白鍵）即可開啟。
+2. **靠近加速守衛**
+   - 3 隻巡邏守衛駐守密室與鑰匙走道（包含直向與橫向巡邏，各 2 HP）；玩家進入距離 5 格內時，守衛移動速度提升為原本的 2 倍。
+3. **Boss 鑰匙與 16x16 Boss 房**
+   - 拾取 Boss 鑰匙 `(29, 5)` 可開啟主迷宮右下角 Boss 房大門 `(28, 29)`，踩上 `(30, 30)` 進入獨立的 **16x16 Boss 房**；若未持有鑰匙卻嘗試進入／開啟大門，LCD 第二列會提示 `NEED BOSS KEY!`。
+   - Boss 房無邊界牆，設有 4 個障礙物；左上角 `(0, 0)` 可撤退回主迷宮（Boss 血量保留）。
+   - **2x2 Boss（5 HP）** 血量由獨立靜態七段顯示器 `seg_boss` 即時顯示，並輪流施放 **十字衝擊波** 與 **半徑 `2 -> 3 -> 4 -> 5` 同心圓震盪波**。擊敗 Boss 後右下角 `(15, 15)` 開啟通關出口，抵達即點亮 `D1`。
+4. **8-bit 16x2 字元 LCD**
+   - 第一列維持固定格式：`HP:<h> K:<k> A:<d> <000~999>`（`A` 代表攻擊力 `1` 或 `2`、末尾為 3 位數步數；進入 Boss 房不切換，Boss 血量獨立顯示於七段顯示器 `seg_boss`）。
+   - 第二列支援即時附近偵測：接近守衛、聖劍、血包或 Boss 房時顯示 `NEAR: ...`（例如 `NEAR: GRD+SWORD`、`NEAR: HP POTION`、`NEAR: BOSS ROOM`）；觸發拾取／開門／受擊事件時短暫提示後自動恢復偵測。
 
-## macOS 模擬環境建置與執行
-
-### 先決條件
-
-需先透過 Homebrew 安裝 `verilator` 與 `sdl2`：
+## macOS 模擬執行
 
 ```bash
-brew install verilator sdl2 pkg-config
-```
-
-### 常用指令
-
-```bash
-# 1. RTL 語法與 Lint 檢查
+# RTL 語法檢查
 make lint
 
-# 2. 執行自動化驗證測試（涵蓋 5 項檢核並輸出 build/maze_test.vcd）
+# 執行 6 項自動化功能、LCD 與七段顯示器測試（產生 build/maze_test.vcd）
 make test
 
-# 3. 編譯並啟動 SDL2 互動式模擬器
+# 啟動 SDL2 互動模擬器
 make run
 ```
 
-若要在互動模擬時同時錄製 VCD 波形，可直接執行：
+### 模擬器操作
 
-```bash
-./build/maze_sim --vcd build/play.vcd
-```
-
-### 模擬器操作說明
-
-- **方向鍵 / `WASD`**：控制玩家移動（亦可直接用滑鼠點擊畫面上的 `UP` / `DN` / `LT` / `RT`）。
-- **`R` 鍵 / 長按 `BT0 RST`**：系統重置（Active-Low `rst_n`）。
-- **`I` 鍵 / 點擊 `SW0 INV`**：切換點陣 Row 極性反轉（可重現實機 Row 極性相反時的反白現象）。
-- **`M` 鍵 / 點擊 `MAP DBG`**：開啟或關閉右側 32x32 全圖與 16x16 攝影機視窗除錯檢視。
-- **`ESC`**：結束模擬器。
-
-## Quartus II 13.0sp1 與 VeriInstrument 燒錄步驟
-
-1. 建立 Quartus II 專案並選擇晶片 `EP1C6Q240C8`，將 `rtl/maze_32x32_top.v` 設為 Top-Level Entity（維持預設 `SIM_SHIFT = 0`）。
-2. 將 `quartus/maze_32x32_top.qsf` 內容加入專案 `.qsf` 檔末尾後執行 Full Compilation。
-3. 透過 `File -> Convert Programming Files` 產生 Passive Serial 無壓縮 `.rbf` 檔。
-4. 使用 VeriInstrument 載入 `.rbf` 下載至 SMIMS VeriLite 開發板，設定系統時脈為 `12000000` Hz 並點擊 Go 啟動。
+- **方向鍵 / `WASD`**：移動與轉向（亦可滑鼠點擊 `UP`/`DN`/`LT`/`RT`）。
+- **空白鍵 / `J` / `ACT`**：揮劍攻擊、敲開密室入口、開門。
+- **`R` / 長按 `BT0 RST`**：系統重置。
+- **`I` / 點擊 `SW0 INV`**：切換點陣 Row 極性反轉。
+- **`M` / 點擊 `MAP DBG`**：顯示／隱藏右側除錯小地圖。
+- **`ESC`**：離開模擬器。

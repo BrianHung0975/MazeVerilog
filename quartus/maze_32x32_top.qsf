@@ -5,11 +5,13 @@ set_location_assignment PIN_134 -to sw_row_inv
 set_location_assignment PIN_122 -to led_alive
 set_location_assignment PIN_123 -to led_win
 
-# --- Virtual Direction Buttons (input0 ~ input3) ---
+# --- Virtual Push Buttons (input0 ~ input4) ---
 set_location_assignment PIN_226 -to btn_up
 set_location_assignment PIN_225 -to btn_down
 set_location_assignment PIN_224 -to btn_left
 set_location_assignment PIN_223 -to btn_right
+# NOTE: Provisional pin for input4 (btn_action); verify against SMIMS VLA-USB manual Ch.5 before flashing
+set_location_assignment PIN_222 -to btn_action
 
 # --- Matrix LED 16x16 Row (output0 ~ output15) ---
 set_location_assignment PIN_60 -to mat_row[15]
@@ -47,23 +49,28 @@ set_location_assignment PIN_11 -to mat_col[2]
 set_location_assignment PIN_8 -to mat_col[1]
 set_location_assignment PIN_7 -to mat_col[0]
 
-# --- Seven Segment Tens (output35 ~ output41) ---
-set_location_assignment PIN_61 -to seg_tens[6]
-set_location_assignment PIN_62 -to seg_tens[5]
-set_location_assignment PIN_63 -to seg_tens[4]
-set_location_assignment PIN_64 -to seg_tens[3]
-set_location_assignment PIN_65 -to seg_tens[2]
-set_location_assignment PIN_66 -to seg_tens[1]
-set_location_assignment PIN_67 -to seg_tens[0]
+# --- 16x2 Character LCD 8-bit Interface (output35 ~ output45) ---
+set_location_assignment PIN_61 -to lcd_rs
+set_location_assignment PIN_62 -to lcd_rw
+set_location_assignment PIN_63 -to lcd_e
+set_location_assignment PIN_64 -to lcd_db[7]
+set_location_assignment PIN_65 -to lcd_db[6]
+set_location_assignment PIN_66 -to lcd_db[5]
+set_location_assignment PIN_67 -to lcd_db[4]
+set_location_assignment PIN_68 -to lcd_db[3]
+set_location_assignment PIN_73 -to lcd_db[2]
+set_location_assignment PIN_2 -to lcd_db[1]
+set_location_assignment PIN_238 -to lcd_db[0]
 
-# --- Seven Segment Ones (output42 ~ output48) ---
-set_location_assignment PIN_68 -to seg_ones[6]
-set_location_assignment PIN_73 -to seg_ones[5]
-set_location_assignment PIN_2 -to seg_ones[4]
-set_location_assignment PIN_238 -to seg_ones[3]
-set_location_assignment PIN_237 -to seg_ones[2]
-set_location_assignment PIN_236 -to seg_ones[1]
-set_location_assignment PIN_235 -to seg_ones[0]
+# --- Static 7-Segment Display for Boss HP (output46 ~ output52) ---
+set_location_assignment PIN_237 -to seg_boss[6]
+set_location_assignment PIN_236 -to seg_boss[5]
+set_location_assignment PIN_235 -to seg_boss[4]
+# TODO: Assign output49 ~ output52 pins from SMIMS VLA-USB manual Ch.5 before Quartus compilation:
+# set_location_assignment PIN_xxx -to seg_boss[3]
+# set_location_assignment PIN_xxx -to seg_boss[2]
+# set_location_assignment PIN_xxx -to seg_boss[1]
+# set_location_assignment PIN_xxx -to seg_boss[0]
 
 # --- Unused Pins Protection ---
 set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
