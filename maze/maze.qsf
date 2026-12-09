@@ -56,7 +56,7 @@ set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
 set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVCMOS"
 set_location_assignment PIN_28 -to clk
 set_location_assignment PIN_132 -to rst_n
-set_location_assignment PIN_222 -to btn_action
+set_location_assignment PIN_133 -to btn_action
 set_location_assignment PIN_225 -to btn_down
 set_location_assignment PIN_224 -to btn_left
 set_location_assignment PIN_223 -to btn_right
