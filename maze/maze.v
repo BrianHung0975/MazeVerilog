@@ -1,7 +1,7 @@
 module maze #(
-    // Default SIM_SHIFT=15 scales dividers for VeriInstrument's USB virtual clock (~hundreds of Hz).
-    // Override with -GSIM_SHIFT=0 only when clocked by a true 12 MHz onboard crystal.
-    parameter integer SIM_SHIFT = 15
+    // Default SIM_SHIFT=0 for 10~12 MHz clock on PIN_28.
+    // Increase SIM_SHIFT only if clocked by a slow virtual clock (hundreds of Hz).
+    parameter integer SIM_SHIFT = 0
 )(
     input  wire        clk,        // PIN_28 (clock from VeriInstrument)
     input  wire        rst_n,      // PIN_132 (Onboard BT0, Active-Low)
@@ -26,6 +26,7 @@ module maze #(
     // =========================================================================
     // 0. Simulation / Hardware Timing Parameters
     // =========================================================================
+    localparam [17:0] DB_MAX         = (200000 >> SIM_SHIFT);  // ~20ms at 10MHz
     localparam [21:0] FAST_TICK_MAX  = (3000000 >> SIM_SHIFT); // Fast guard tick
     localparam [20:0] SLASH_MAX      = (1800000 >> SIM_SHIFT); // Sword slash flash
     localparam integer BLINK_MED_BIT  = 21 - SIM_SHIFT;
@@ -131,26 +132,32 @@ module maze #(
     // =========================================================================
     // Virtual directional buttons (input0~input3) have no mechanical bounce:
     // sample every clk cycle for instant response.
-    // Physical action button uses a 2-cycle stability filter (act_pipe) to
-    // reject single-cycle contact bounce without adding noticeable USB-clock lag.
-    reg [1:0] act_pipe;
+    // Physical BT1 (btn_action) uses ~20ms debounce (DB_MAX) at 10 MHz.
+    reg [17:0] db_cnt;
+    wire db_tick = (db_cnt == DB_MAX);
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            db_cnt <= 18'd0;
+        else if (db_tick)
+            db_cnt <= 18'd0;
+        else
+            db_cnt <= db_cnt + 18'd1;
+    end
+
     reg [4:0] btn_sync, btn_prev;
     wire [4:0] btn_raw   = {~btn_action, btn_up, btn_down, btn_left, btn_right};
     wire [4:0] btn_pulse = btn_sync & ~btn_prev;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            act_pipe <= 2'd0;
             btn_sync <= 5'd0;
             btn_prev <= 5'd0;
         end else begin
             btn_prev      <= btn_sync;
             btn_sync[3:0] <= btn_raw[3:0];
-            act_pipe      <= {act_pipe[0], btn_raw[4]};
-            if (act_pipe == 2'b11)
-                btn_sync[4] <= 1'b1;
-            else if (act_pipe == 2'b00)
-                btn_sync[4] <= 1'b0;
+            if (db_tick)
+                btn_sync[4] <= btn_raw[4];
         end
     end
 
