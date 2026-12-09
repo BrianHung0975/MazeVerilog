@@ -1,7 +1,7 @@
 module maze_32x32_top #(
-    // Default SIM_SHIFT=14 scales dividers for VeriInstrument's USB virtual clock (~hundreds of Hz).
-    // Override with -GSIM_SHIFT=0 only when clocked by a true 12 MHz onboard crystal.
-    parameter integer SIM_SHIFT = 14
+    // Default SIM_SHIFT=0 for 10~12 MHz clock on PIN_28.
+    // Override with -GSIM_SHIFT=8/12 in Makefile for Verilator simulation.
+    parameter integer SIM_SHIFT = 0
 )(
     input  wire        clk,        // PIN_28 (clock from VeriInstrument)
     input  wire        rst_n,      // PIN_132 (Onboard BT0, Active-Low)
@@ -10,7 +10,7 @@ module maze_32x32_top #(
     input  wire        btn_down,   // Virtual Push Button (Active-High)
     input  wire        btn_left,   // Virtual Push Button (Active-High)
     input  wire        btn_right,  // Virtual Push Button (Active-High)
-    input  wire        btn_action, // Virtual Action Button (Attack / Break Secret Wall)
+    input  wire        btn_action, // PIN_133 (Onboard BT1, Active-Low: Attack / Break Secret Wall)
     output wire        led_alive,  // PIN_122 (Onboard D0 heartbeat, Active-Low)
     output wire        led_win,    // PIN_123 (Onboard D1: lights up when reaching goal, Active-Low)
     output wire [15:0] mat_row,    // Matrix LED 16x16 Row[15:0]
@@ -26,7 +26,7 @@ module maze_32x32_top #(
     // =========================================================================
     // 0. Simulation / Hardware Timing Parameters
     // =========================================================================
-    localparam [17:0] DB_MAX         = (240000 >> SIM_SHIFT);
+    localparam [17:0] DB_MAX         = (200000 >> SIM_SHIFT);  // ~20ms at 10MHz
     localparam [21:0] FAST_TICK_MAX  = (3000000 >> SIM_SHIFT); // Fast guard tick
     localparam [20:0] SLASH_MAX      = (1800000 >> SIM_SHIFT); // Sword slash flash
     localparam integer BLINK_MED_BIT  = 21 - SIM_SHIFT;
@@ -128,8 +128,11 @@ module maze_32x32_top #(
         B_GOAL_X = 5'd15, B_GOAL_Y = 5'd15;
 
     // =========================================================================
-    // 3. Button Debounce & Single-Step Edge Detection (~20ms sample interval)
+    // 3. Button Debounce & Single-Step Edge Detection
     // =========================================================================
+    // Virtual directional buttons (input0~input3) have no mechanical bounce:
+    // sample every clk cycle for instant response.
+    // Physical BT1 (btn_action) uses ~20ms debounce (DB_MAX) at 10 MHz.
     reg [17:0] db_cnt;
     wire db_tick /* verilator public_flat_rd */;
     assign db_tick = (db_cnt == DB_MAX);
@@ -144,7 +147,7 @@ module maze_32x32_top #(
     end
 
     reg [4:0] btn_sync, btn_prev;
-    wire [4:0] btn_raw   = {btn_action, btn_up, btn_down, btn_left, btn_right};
+    wire [4:0] btn_raw   = {~btn_action, btn_up, btn_down, btn_left, btn_right};
     wire [4:0] btn_pulse = btn_sync & ~btn_prev;
 
     always @(posedge clk or negedge rst_n) begin
@@ -152,9 +155,10 @@ module maze_32x32_top #(
             btn_sync <= 5'd0;
             btn_prev <= 5'd0;
         end else begin
-            btn_prev <= btn_sync;
+            btn_prev      <= btn_sync;
+            btn_sync[3:0] <= btn_raw[3:0];
             if (db_tick)
-                btn_sync <= btn_raw;
+                btn_sync[4] <= btn_raw[4];
         end
     end
 

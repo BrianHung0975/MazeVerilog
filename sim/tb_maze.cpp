@@ -79,7 +79,7 @@ struct SimHarness {
         top->btn_down = 0;
         top->btn_left = 0;
         top->btn_right = 0;
-        top->btn_action = 0;
+        top->btn_action = 1;
         top->eval();
     }
 
@@ -122,7 +122,7 @@ struct SimHarness {
         top->btn_down = 0;
         top->btn_left = 0;
         top->btn_right = 0;
-        top->btn_action = 0;
+        top->btn_action = 1;
     }
 
     void press_dir(int dx, int dy) {
@@ -138,7 +138,7 @@ struct SimHarness {
 
     void press_action() {
         clear_buttons();
-        top->btn_action = 1;
+        top->btn_action = 0;
         step_cycles(DB_WAIT_CYCLES);
         clear_buttons();
         step_cycles(DB_WAIT_CYCLES);

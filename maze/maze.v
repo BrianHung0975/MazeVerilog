@@ -1,6 +1,6 @@
 module maze #(
-    // Default SIM_SHIFT=0 for 10~12 MHz clock on PIN_28.
-    // Increase SIM_SHIFT only if clocked by a slow virtual clock (hundreds of Hz).
+    // Tuned for 1000 Hz clock on PIN_28 (1 ms per cycle).
+    // Override parameters only when running at a different clock frequency.
     parameter integer SIM_SHIFT = 0
 )(
     input  wire        clk,        // PIN_28 (clock from VeriInstrument)
@@ -24,15 +24,15 @@ module maze #(
 );
 
     // =========================================================================
-    // 0. Simulation / Hardware Timing Parameters
+    // 0. Simulation / Hardware Timing Parameters (1000 Hz = 1 ms per cycle)
     // =========================================================================
-    localparam [17:0] DB_MAX         = (200000 >> SIM_SHIFT);  // ~20ms at 10MHz
-    localparam [21:0] FAST_TICK_MAX  = (3000000 >> SIM_SHIFT); // Fast guard tick
-    localparam [20:0] SLASH_MAX      = (1800000 >> SIM_SHIFT); // Sword slash flash
-    localparam integer BLINK_MED_BIT  = 21 - SIM_SHIFT;
-    localparam integer BLINK_FAST_BIT = 20 - SIM_SHIFT;
-    localparam integer BLINK_SLOW_BIT = 22 - SIM_SHIFT;
-    localparam integer BLINK_INV_BIT  = 19 - SIM_SHIFT;
+    localparam [17:0] DB_MAX         = (18'd19 >> SIM_SHIFT);   // ~20ms BT1 debounce at 1000 Hz
+    localparam [21:0] FAST_TICK_MAX  = (22'd299 >> SIM_SHIFT);  // 300ms fast guard tick (600ms game_tick)
+    localparam [20:0] SLASH_MAX      = (21'd180 >> SIM_SHIFT);  // 180ms sword slash flash
+    localparam integer BLINK_MED_BIT  = 7;   // ~3.9 Hz (256ms period)
+    localparam integer BLINK_FAST_BIT = 6;   // ~7.8 Hz (128ms period)
+    localparam integer BLINK_SLOW_BIT = 8;   // ~1.95 Hz (512ms period)
+    localparam integer BLINK_INV_BIT  = 5;   // ~15.6 Hz (64ms period)
 
     // =========================================================================
     // 1. Clock Dividers, Blink Generators & Synchronized Game Ticks
@@ -85,7 +85,7 @@ module maze #(
         maze[ 4] = 32'b10101010101011111011111110101111;
         maze[ 5] = 32'b10001000101000000000000000000011; // Guard2 y=5, Boss Key (29,5)
         maze[ 6] = 32'b11111111101111111010101111111011; // SR1 4x4 box (5..8, 6..9)
-        maze[ 7] = 32'b10001100101000001010100010100011; // Secret Wall 1 (8,7) opens RIGHT to x=9
+        maze[ 7] = 32'b10001100001000001010100010100011; // Secret Room 1 entrance (8,7) open
         maze[ 8] = 32'b10111100101011101010111010101011; // Holy Sword at (6,8)
         maze[ 9] = 32'b10001111100010101010001000101011; // Guard0 vertical along x=9, y=3..11
         maze[10] = 32'b11101111101110101011101110101011;
@@ -98,7 +98,7 @@ module maze #(
         maze[17] = 32'b10100011111000000000001010001011; // SR2 4x4 box (6..9, 17..20)
         maze[18] = 32'b10101010011011111111111011101011; // HP Potion at (8,18)
         maze[19] = 32'b10100010011000100000000010001011;
-        maze[20] = 32'b10111011111110101011111110111011; // Secret Wall 2 (7,20) opens DOWN to y=21
+        maze[20] = 32'b10111010111110101011111110111011; // Secret Room 2 entrance (7,20) open
         maze[21] = 32'b10000000000010001010001000000011; // Guard1 horizontal along y=21, x=3..11
         maze[22] = 32'b11101010101011111110101011111111;
         maze[23] = 32'b10001000101000000000101000000011;
@@ -114,9 +114,7 @@ module maze #(
 
     // Main Maze Entity Coordinates
     localparam [4:0]
-        SEC1_X   = 5'd8,  SEC1_Y   = 5'd7,  // Opens RIGHT to (9,7)
         SWORD_X  = 5'd6,  SWORD_Y  = 5'd8,
-        SEC2_X   = 5'd7,  SEC2_Y   = 5'd20, // Opens DOWN to (7,21)
         POTION_X = 5'd8,  POTION_Y = 5'd18,
         KEY_X    = 5'd29, KEY_Y    = 5'd5,
         DOOR_X   = 5'd28, DOOR_Y   = 5'd29,
@@ -177,8 +175,6 @@ module maze #(
     reg       key_taken /* verilator public_flat_rd */;
     reg       has_key /* verilator public_flat_rd */;
     reg       boss_door_open /* verilator public_flat_rd */;
-    reg       sec1_open /* verilator public_flat_rd */;
-    reg       sec2_open /* verilator public_flat_rd */;
     reg       has_sword /* verilator public_flat_rd */;
     reg       potion_taken /* verilator public_flat_rd */;
 
@@ -353,15 +349,12 @@ module maze #(
     end
 
     // Walkability check
-    wire next_is_sec1    = !in_boss_room && (next_x == SEC1_X) && (next_y == SEC1_Y);
-    wire next_is_sec2    = !in_boss_room && (next_x == SEC2_X) && (next_y == SEC2_Y);
     wire next_is_door    = !in_boss_room && (next_x == DOOR_X) && (next_y == DOOR_Y);
     wire next_door_lock  = next_is_door && !boss_door_open && !has_key;
     wire next_is_boss    = in_boss_room && (boss_hp > 3'd0) &&
                            (next_x >= boss_x) && (next_x <= (boss_x + 5'd1)) &&
                            (next_y >= boss_y) && (next_y <= (boss_y + 5'd1));
-    wire next_maze_wall  = next_is_sec1 ? !sec1_open :
-                           (next_is_sec2 ? !sec2_open : maze[next_y][next_x]);
+    wire next_maze_wall  = maze[next_y][next_x];
     wire next_boss_wall  = is_boss_obs(next_x, next_y) || next_is_boss;
     wire next_wall_eff   = out_of_bounds ||
                            (in_boss_room ? next_boss_wall : (next_maze_wall || next_door_lock));
@@ -399,8 +392,6 @@ module maze #(
             key_taken      <= 1'b0;
             has_key        <= 1'b0;
             boss_door_open <= 1'b0;
-            sec1_open      <= 1'b0;
-            sec2_open      <= 1'b0;
             has_sword      <= 1'b0;
             potion_taken   <= 1'b0;
             g0_y           <= 5'd7;  g0_dir <= 1'b1; g0_hp <= 2'd2;
@@ -585,15 +576,7 @@ module maze #(
                 slash_vis_y <= slash_y;
 
                 if (!in_boss_room) begin
-                    if ((slash_x == SEC1_X) && (slash_y == SEC1_Y) && !sec1_open) begin
-                        sec1_open <= 1'b1;
-                        msg_code  <= MSG_SECRET;
-                        msg_timer <= 3'd3;
-                    end else if ((slash_x == SEC2_X) && (slash_y == SEC2_Y) && !sec2_open) begin
-                        sec2_open <= 1'b1;
-                        msg_code  <= MSG_SECRET;
-                        msg_timer <= 3'd3;
-                    end else if ((slash_x == DOOR_X) && (slash_y == DOOR_Y) && !boss_door_open) begin
+                    if ((slash_x == DOOR_X) && (slash_y == DOOR_Y) && !boss_door_open) begin
                         if (has_key) begin
                             boss_door_open <= 1'b1;
                             has_key        <= 1'b0;
@@ -670,7 +653,7 @@ module maze #(
 
     integer c;
     reg [4:0] abs_x;
-    reg is_wall, is_sec_wall, is_door, is_item, is_guard, is_portal;
+    reg is_wall, is_door, is_item, is_guard, is_portal;
     reg is_boss, is_wave_cross, is_wave_ring, is_boss_obs_px, is_ret_px;
     reg is_slash, is_player, is_goal, is_border, is_cross;
 
@@ -679,13 +662,7 @@ module maze #(
         for (c = 0; c < 16; c = c + 1) begin
             abs_x = cam_x + c[4:0];
 
-            is_sec_wall = !in_boss_room && (
-                          ((abs_x == SEC1_X) && (abs_y == SEC1_Y) && !sec1_open) ||
-                          ((abs_x == SEC2_X) && (abs_y == SEC2_Y) && !sec2_open));
-
-            is_wall = !in_boss_room && (
-                      ((abs_x == SEC1_X) && (abs_y == SEC1_Y)) ? 1'b0 :
-                      (((abs_x == SEC2_X) && (abs_y == SEC2_Y)) ? 1'b0 : maze[abs_y][abs_x]));
+            is_wall = !in_boss_room && maze[abs_y][abs_x];
 
             is_door = !in_boss_room && (abs_x == DOOR_X) && (abs_y == DOOR_Y) && !boss_door_open;
 
@@ -728,7 +705,6 @@ module maze #(
             end else begin
                 mat_col[c] = is_wall |
                              is_boss_obs_px |
-                             (is_sec_wall & (blink_slow | blink_fast)) |
                              (is_door & blink_med) |
                              (is_item & blink_slow) |
                              (is_portal & blink_slow) |

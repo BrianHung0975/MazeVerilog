@@ -313,7 +313,7 @@ int main(int argc, char** argv) {
     top->btn_down = 0;
     top->btn_left = 0;
     top->btn_right = 0;
-    top->btn_action = 0;
+    top->btn_action = 1; // Active-Low (BT1)
     for (int i = 0; i < 8; ++i) eval_step();
     top->rst_n = 1;
 
@@ -388,7 +388,7 @@ int main(int argc, char** argv) {
         top->btn_down = dn_pressed ? 1 : 0;
         top->btn_left = lt_pressed ? 1 : 0;
         top->btn_right = rt_pressed ? 1 : 0;
-        top->btn_action = act_pressed ? 1 : 0;
+        top->btn_action = act_pressed ? 0 : 1;
         top->rst_n = rst_pressed ? 0 : 1;
         top->sw_row_inv = sw_row_inv ? 1 : 0;
 

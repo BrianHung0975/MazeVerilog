@@ -5,12 +5,12 @@ set_location_assignment PIN_134 -to sw_row_inv
 set_location_assignment PIN_122 -to led_alive
 set_location_assignment PIN_123 -to led_win
 
-# --- Virtual Push Buttons (input0 ~ input4) ---
+# --- Virtual Push Buttons (input0 ~ input3) & Onboard BT1 Action ---
 set_location_assignment PIN_226 -to btn_up
 set_location_assignment PIN_225 -to btn_down
 set_location_assignment PIN_224 -to btn_left
 set_location_assignment PIN_223 -to btn_right
-set_location_assignment PIN_222 -to btn_action
+set_location_assignment PIN_133 -to btn_action
 
 # --- Matrix LED 16x16 Row (output0 ~ output15) ---
 set_location_assignment PIN_60 -to mat_row[15]
